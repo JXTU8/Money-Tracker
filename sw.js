@@ -1,4 +1,9 @@
-/* ─── Money Record — Service Worker v42 ──────────────────────────────
+/* ─── Money Record — Service Worker v43 ──────────────────────────────
+   v43 changes — 100% local Homework storage
+   ✅ Homework is now persisted directly in localStorage on the device so it
+      loads synchronously with zero network latency and never needs a server
+      refresh. Removed /rest/v1/homework from SW API interception and bumped
+      cache so installed PWAs pick up the upgraded index.html immediately.
    v42 changes — the actual purple bar
    ✅ Confirmed via pixel sampling of a phone screenshot: the bottom band is
       #a234d3, i.e. the ORIGINAL manifest theme_color #a334d4. It is Android's
@@ -27,7 +32,7 @@
          SKIP_WAITING, stale v29–v38 changelog removed.
 ─────────────────────────────────────────────────────────────────── */
 
-const CACHE = 'money-app-v42';
+const CACHE = 'money-app-v43';
 const SCOPE = self.registration.scope;
 const asset = path => new URL(path, SCOPE).href;
 
@@ -53,7 +58,6 @@ const isCdn = url => CDN_HOSTS.has(url.hostname);
 /* Narrow API cache: no auth endpoints, no arbitrary third-party requests. */
 const isApiRead = url =>
   (url.pathname.includes('/rest/v1/transactions') ||
-   url.pathname.includes('/rest/v1/homework') ||
    url.pathname.includes('/storage/v1/object/'));
 
 const cacheableResponse = res =>

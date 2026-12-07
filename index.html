@@ -685,26 +685,85 @@
     .hw-check:active { transform: scale(.85); }
     .hw-card.hw-done .hw-check { background: var(--green); border-color: var(--green); color: white; }
     .hw-info { flex: 1; min-width: 0; }
-    .hw-title { font-size: 14px; font-weight: 500; }
+    .hw-title { font-size: 14px; font-weight: 600; line-height: 1.35; word-break: break-word; }
     .hw-card.hw-done .hw-title { text-decoration: line-through; }
-    .hw-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .hw-meta.hw-overdue { color: var(--red); font-weight: 600; }
-    .hw-priority { display: inline-flex; align-items: center; margin-left: 6px; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1.2; }
-    .hw-priority.high { color: #a92738; background: var(--red-light); }
-    .hw-priority.medium { color: #946015; background: var(--amber-light); }
-    .hw-priority.low { color: #2670ae; background: var(--blue-light); }
+    .hw-card.is-overdue { border-left: 3px solid var(--red); }
+    .hw-card.is-due-today { border-left: 3px solid var(--amber); }
+    .hw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .hw-due-text.hw-overdue { color: var(--red); font-weight: 700; }
+    .hw-due-text.hw-due-today { color: var(--amber); font-weight: 700; }
+    .hw-subject-tag {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+      font-size: 10px; font-weight: 600; line-height: 1.25;
+      background: var(--green-light); color: var(--green);
+      max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .hw-priority { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1.2; text-transform: capitalize; }
+    .hw-priority.high { color: var(--red); background: var(--red-light); }
+    .hw-priority.medium { color: var(--amber); background: var(--amber-light); }
+    .hw-priority.low { color: var(--blue); background: var(--blue-light); }
+    .hw-notes-preview {
+      font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.45;
+      white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;
+    }
     .hw-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 0 0 12px; }
-    .hw-summary-item { border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .hw-summary-item {
+      border: 1px solid var(--border); background: var(--card); border-radius: 12px;
+      padding: 10px 8px; text-align: center; cursor: pointer; font-family: inherit;
+      color: var(--text); width: 100%;
+      transition: border-color .15s, background .15s, transform .12s;
+    }
+    .hw-summary-item:hover { border-color: var(--blue); }
+    .hw-summary-item:active { transform: scale(0.98); }
+    .hw-summary-item.active { border-color: var(--green); background: var(--green-light); }
+    .hw-summary-item.overdue.active { border-color: var(--red); background: var(--red-light); }
+    .hw-summary-item.today.active { border-color: var(--amber); background: var(--amber-light); }
     .hw-summary-count { display: block; font-size: 20px; font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums; }
     .hw-summary-label { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
     .hw-summary-item.overdue .hw-summary-count { color: var(--red); }
     .hw-summary-item.today .hw-summary-count { color: var(--amber); }
-    .hw-subtasks { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; }
-    .hw-subtask { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
-    .hw-subtask input { accent-color: var(--green); width: 14px; height: 14px; cursor: pointer; }
-    .hw-subtask.done { text-decoration: line-through; opacity: .65; }
-    .hw-subtask-progress { margin-top: 7px; font-size: 10px; color: var(--muted); }
-    .homework-textarea { min-height: 74px; resize: vertical; }
+    .hw-subtasks { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+    .hw-subtask {
+      display: flex; align-items: flex-start; gap: 7px; color: var(--text); font-size: 12px;
+      background: none; border: none; padding: 3px 5px; margin: 0 -5px; border-radius: 6px;
+      cursor: pointer; text-align: left; font-family: inherit; line-height: 1.35;
+      width: fit-content; max-width: 100%;
+    }
+    .hw-subtask:hover { background: var(--bg); }
+    .hw-subtask-box {
+      width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--border);
+      background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: transparent; flex-shrink: 0; margin-top: 1px;
+      transition: background .15s, border-color .15s;
+    }
+    .hw-subtask.done { color: var(--muted); text-decoration: line-through; opacity: .72; }
+    .hw-subtask.done .hw-subtask-box { background: var(--green); border-color: var(--green); color: white; }
+    .hw-subtask-progress-wrap { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+    .hw-subtask-bar { flex: 1; height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; max-width: 120px; }
+    .hw-subtask-bar-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width .2s ease; }
+    .hw-subtask-progress { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .homework-textarea { min-height: 66px; resize: vertical; }
+    .hw-notes-textarea { min-height: 54px; resize: vertical; }
+    .hw-header-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hw-local-pill {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600;
+      color: var(--green); background: var(--green-light); padding: 2px 8px; border-radius: 999px;
+    }
+    .hw-sort-select {
+      appearance: none; -webkit-appearance: none;
+      padding: 5px 24px 5px 10px; border: 1px solid var(--border); border-radius: 7px;
+      background-color: var(--card); color: var(--muted); font: 600 12px/1.2 inherit; cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 11px) 52%, calc(100% - 7px) 52%; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+    }
+    .hw-sort-select:hover { color: var(--text); background-color: var(--bg); }
+    .hw-clear-done-btn {
+      margin-left: auto; padding: 5px 11px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--card); color: var(--red); font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit; display: none; align-items: center; gap: 4px;
+    }
+    .hw-clear-done-btn:hover { background: var(--red-light); border-color: var(--red); }
     /* FEATURE: "Added" timestamp shown at the top of the homework edit modal —
        tells you exactly when the item was created (from its created_at
        column), e.g. "Friday 13th June 2026 12:08 pm". Hidden via JS when a
@@ -1066,6 +1125,7 @@
         </button>
         <div class="subject-dropdown-menu" role="listbox" aria-label="Subject shortcut">
           <button type="button" class="subject-dropdown-option subject-dropdown-clear" role="option" data-value="">No subject</button>
+          <div id="hw-e-custom-subjects-group"></div>
           <div class="subject-dropdown-group-label">Math</div>
           <button type="button" class="subject-dropdown-option" role="option" data-value="Math Lecture">Math Lecture</button>
           <button type="button" class="subject-dropdown-option" role="option" data-value="Math Tutorial">Math Tutorial</button>
@@ -1084,6 +1144,7 @@
       </div>
       <input type="text" id="hw-e-subject" placeholder="Choose a shortcut above, or type your own" />
     </div>
+    <div class="form-group"><label for="hw-e-notes">Notes <span style="font-size:11px;color:#9ca3af;font-weight:400">(optional)</span></label><textarea class="hw-notes-textarea" id="hw-e-notes" placeholder="Page numbers, links, submission instructions…"></textarea></div>
     <div class="form-group"><label for="hw-e-subtasks">Subtasks <span style="font-size:11px;color:#9ca3af;font-weight:400">(one per line)</span></label><textarea class="homework-textarea" id="hw-e-subtasks" placeholder="Research sources&#10;Write first draft&#10;Submit"></textarea></div>
     <div class="form-group">
       <label for="hw-e-due">Due date</label>
@@ -1100,8 +1161,9 @@
       <button class="btn-cancel" id="hw-e-cancel-btn">Cancel</button>
       <button class="btn-save"   id="hw-e-save-btn">Update</button>
     </div>
-    <div style="margin-top:12px;display:flex;justify-content:center">
-      <button id="hw-e-delete-btn" style="background:none;border:none;color:var(--red);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit;display:inline-flex;align-items:center;gap:4px"><svg class="bin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 7.2 7.1 19.6 9 21.3 15 21.3 16.9 19.6 18.4 7.2"/><path d="M10 10.8V17.6M14 10.8V17.6"/><g class="bin-lid"><path d="M4.2 7.2H19.8"/><path d="M9.3 7.2 9.3 5.4 10.9 3.8 13.1 3.8 14.7 5.4 14.7 7.2"/></g></svg>Delete</button>
+    <div style="margin-top:12px;display:flex;justify-content:center;gap:20px">
+      <button id="hw-e-duplicate-btn" type="button" style="background:none;border:none;color:var(--blue);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit">⊕ Duplicate</button>
+      <button id="hw-e-delete-btn" type="button" style="background:none;border:none;color:var(--red);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit;display:inline-flex;align-items:center;gap:4px"><svg class="bin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 7.2 7.1 19.6 9 21.3 15 21.3 16.9 19.6 18.4 7.2"/><path d="M10 10.8V17.6M14 10.8V17.6"/><g class="bin-lid"><path d="M4.2 7.2H19.8"/><path d="M9.3 7.2 9.3 5.4 10.9 3.8 13.1 3.8 14.7 5.4 14.7 7.2"/></g></svg>Delete</button>
     </div>
   </div>
 </div>
@@ -1175,7 +1237,7 @@
       <div class="settings-row">
         <div class="settings-row-label">
           Settings backup
-          <small>Categories, planning notes, templates</small>
+          <small>Categories, homework, planning notes, templates</small>
         </div>
         <div class="settings-btn-row">
           <button class="csv-btn" id="export-settings-btn" aria-label="Export settings as JSON">⬆ Export</button>
@@ -1345,12 +1407,15 @@
     <div class="transaction-list" id="tx-list"><div class="loading">Connecting…</div></div>
   </div>
 
-  <!-- ── HOMEWORK PANEL (positioned beside Transactions in the tab bar) ── -->
+  <!-- ── HOMEWORK PANEL (100% local storage — instant, offline-ready) ── -->
   <div class="panel" id="panel-homework" role="tabpanel" aria-labelledby="tab-homework">
-    <div class="form-card open">
-      <h3>Add homework</h3>
+    <button class="add-btn" id="hw-toggle-form-btn" type="button" aria-expanded="false" aria-controls="hw-form-card">
+      <span id="hw-add-icon">＋</span><span id="hw-add-text">Add Homework</span>
+    </button>
+
+    <div class="form-card" id="hw-form-card">
+      <h3>New Homework</h3>
       <div class="form-group"><label for="hw-title">Title</label><input type="text" id="hw-title" placeholder="e.g. Math worksheet ch.4" /></div>
-      <div class="form-group"><label for="hw-priority">Priority</label><select id="hw-priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
       <div class="form-group">
         <label for="hw-subject">Subject <span style="font-size:11px;color:#9ca3af;font-weight:400">(optional)</span></label>
         <div class="subject-dropdown" id="subject-dropdown">
@@ -1360,6 +1425,7 @@
           </button>
           <div class="subject-dropdown-menu" role="listbox" aria-label="Subject shortcut">
             <button type="button" class="subject-dropdown-option subject-dropdown-clear" role="option" data-value="">No subject</button>
+            <div id="hw-custom-subjects-group"></div>
             <div class="subject-dropdown-group-label">Math</div>
             <button type="button" class="subject-dropdown-option" role="option" data-value="Math Lecture">Math Lecture</button>
             <button type="button" class="subject-dropdown-option" role="option" data-value="Math Tutorial">Math Tutorial</button>
@@ -1378,7 +1444,6 @@
         </div>
         <input type="text" id="hw-subject" placeholder="Choose a shortcut above, or type your own" />
       </div>
-      <div class="form-group"><label for="hw-subtasks">Subtasks <span style="font-size:11px;color:#9ca3af;font-weight:400">(one per line, optional)</span></label><textarea class="homework-textarea" id="hw-subtasks" placeholder="Research sources&#10;Write first draft&#10;Submit"></textarea></div>
       <div class="form-group">
         <label for="hw-due">Due date</label>
         <input type="date" id="hw-due" />
@@ -1390,14 +1455,42 @@
           <button type="button" class="due-chip" data-offset="7">Next Week</button>
         </div>
       </div>
-      <div class="form-actions"><button class="btn-save" id="hw-add-btn" style="width:100%">＋ Add homework</button></div>
+      <div class="form-group"><label for="hw-priority">Priority</label><select id="hw-priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
+      <div class="form-group"><label for="hw-notes">Notes <span style="font-size:11px;color:#9ca3af;font-weight:400">(optional)</span></label><textarea class="hw-notes-textarea" id="hw-notes" placeholder="Page numbers, links, submission instructions…"></textarea></div>
+      <div class="form-group"><label for="hw-subtasks">Subtasks <span style="font-size:11px;color:#9ca3af;font-weight:400">(one per line, optional)</span></label><textarea class="homework-textarea" id="hw-subtasks" placeholder="Research sources&#10;Write first draft&#10;Submit"></textarea></div>
+      <div class="form-actions">
+        <button class="btn-cancel" id="hw-cancel-btn" type="button">Cancel</button>
+        <button class="btn-save"   id="hw-add-btn"    type="button">Save</button>
+      </div>
     </div>
-    <div class="section-header"><h2>📚 Homework</h2></div>
+
     <div class="hw-summary" id="hw-summary" aria-label="Homework overview"></div>
+
+    <div class="search-wrap">
+      <input type="text" id="hw-search-input" placeholder="Search homework, subject or notes…" autocomplete="off" />
+      <span class="search-icon" id="hw-search-icon" aria-hidden="true">🔍</span>
+      <button class="search-clear" id="hw-search-clear" type="button" aria-label="Clear homework search">✕</button>
+    </div>
+
+    <div class="section-header">
+      <div class="hw-header-title">
+        <h2>📚 Homework</h2>
+        <span class="hw-local-pill" title="Homework is saved directly on this device — works instantly without loading from a server">✓ Saved locally</span>
+      </div>
+      <select class="hw-sort-select" id="hw-sort-select" aria-label="Sort homework">
+        <option value="due">Sort: Due date</option>
+        <option value="priority">Sort: Priority</option>
+        <option value="subject">Sort: Subject</option>
+        <option value="newest">Sort: Newest</option>
+      </select>
+    </div>
     <div class="filter-row" role="group" aria-label="Filter homework">
-      <button class="filter-btn active" data-hwfilter="upcoming">Upcoming</button>
-      <button class="filter-btn"        data-hwfilter="done">Completed archive</button>
-      <button class="filter-btn"        data-hwfilter="all">All</button>
+      <button class="filter-btn active" type="button" data-hwfilter="upcoming">Active</button>
+      <button class="filter-btn"        type="button" data-hwfilter="today">Due today</button>
+      <button class="filter-btn"        type="button" data-hwfilter="overdue">Overdue</button>
+      <button class="filter-btn"        type="button" data-hwfilter="done">Completed</button>
+      <button class="filter-btn"        type="button" data-hwfilter="all">All</button>
+      <button class="hw-clear-done-btn" type="button" id="hw-clear-done-btn">Clear completed</button>
     </div>
     <div id="hw-list"></div>
   </div>
@@ -1529,13 +1622,15 @@ function _revokeBlobPreview(imgEl) {
 }
 let editPhotoRemoved     = false; // true if user explicitly removed the existing photo
 
-// Homework feature
+// Homework feature — stored 100% locally in localStorage (instant, offline-ready, no server round-trips)
 let homework    = [];
-let hwFilter    = 'upcoming'; // FIX: 'nodate' and 'today' tabs removed and merged into 'upcoming' (see getVisibleHomework); dashboard now opens on "Upcoming" instead of "No due date"
-let hwEditingId = null;     // FEATURE: id of the homework item open in the edit modal
-let hwUpdatesInFlight = new Set();
-// Extra homework details are kept separately so this upgrade works with the
-// existing Supabase homework table without requiring a database migration.
+let hwFilter    = 'upcoming';
+let hwSort      = 'due';
+let hwSearchQ   = '';
+let hwEditingId = null;
+let _lastSavedHomeworkJSON = null;
+let _undoPendingHwDelete   = null;
+// Legacy meta map kept read-accessible so existing items & v2 backups migrate seamlessly.
 let homeworkMeta = readJSON('money_homework_meta', {}, 'object');
 
 // FIX: Callback maps replace eval() in swipe-to-delete
@@ -1548,12 +1643,16 @@ let _mergedTxs = [];
 let _undoPendingDelete = null;
 
 /* ─── localStorage KEYS ──────────────────────────────────── */
-const LS_CATS    = 'money_custom_cats';
-const LS_REC     = 'money_rec';
-const LS_PENDING = 'money_pending';
+const LS_CATS     = 'money_custom_cats';
+const LS_REC      = 'money_rec';
+const LS_PENDING  = 'money_pending';
 const LS_PLANNING = 'money_planning_notes';
-const LS_SB_URL  = 'money_sb_url';
-const LS_SB_KEY  = 'money_sb_key';
+const LS_HOMEWORK = 'money_homework';
+const LS_HW_SORT  = 'money_hw_sort';
+const LS_HW_MIGRATED       = 'money_homework_migrated';
+const LS_HW_DELETED_LEGACY = 'money_homework_deleted_legacy';
+const LS_SB_URL   = 'money_sb_url';
+const LS_SB_KEY   = 'money_sb_key';
 
 /* ─── SAFE LOCAL STORAGE ────────────────────────────────────
    A single corrupted value used to throw out of loadSettings() at the very
@@ -1918,7 +2017,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // ── Header ──────────────────────────────────────────────
   document.getElementById('refresh-btn').addEventListener('click', () => {
-    loadTransactions(); loadHomework();
+    syncLocalHomeworkFromStorage();
+    renderHomework();
+    loadTransactions();
   });
   document.getElementById('settings-btn').addEventListener('click', openSettingsModal);
   document.getElementById('pending-pill').addEventListener('click', openSettingsModal);
@@ -2167,61 +2268,69 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('lightbox-broken-msg').style.display = 'block';
   });
 
-  // ── Homework ──────────────────────────────────────────────
-  // FIX: due date now starts blank ("No due date") instead of defaulting to
-  // today — syncDueChipHighlight() below highlights the "No due date" chip
-  // to match.
+  // ── Homework (100% local — instant startup render) ───────
+  const hwSortEl = document.getElementById('hw-sort-select');
+  if (hwSortEl) {
+    hwSortEl.value = hwSort;
+    hwSortEl.addEventListener('change', e => setHwSort(e.target.value));
+  }
   syncDueChipHighlight();
+  refreshCustomSubjectOptions();
+  renderHomework();
+
+  document.getElementById('hw-toggle-form-btn').addEventListener('click', toggleHwForm);
+  document.getElementById('hw-cancel-btn').addEventListener('click', toggleHwForm);
   document.getElementById('hw-add-btn').addEventListener('click', addHomework);
+  document.getElementById('hw-clear-done-btn').addEventListener('click', clearCompletedHomework);
+
+  let _hwSrchT;
+  document.getElementById('hw-search-input').addEventListener('input', e => {
+    clearTimeout(_hwSrchT);
+    _hwSrchT = setTimeout(() => onHwSearch(e.target.value), 120);
+  });
+  document.getElementById('hw-search-clear').addEventListener('click', clearHwSearch);
+
   document.querySelectorAll('[data-hwfilter]').forEach(btn => {
     btn.addEventListener('click', () => setHwFilter(btn.dataset.hwfilter));
   });
-  // FEATURE: tapping a homework card (anywhere but the checkbox or delete
-  // button) opens the edit modal.
+  document.getElementById('hw-summary').addEventListener('click', e => {
+    const tile = e.target.closest('[data-hw-summary-filter]');
+    if (!tile) return;
+    const target = tile.dataset.hwSummaryFilter;
+    // Tapping an active summary tile toggles back to showing all active items
+    if (hwFilter === target) setHwFilter('upcoming');
+    else setHwFilter(target);
+  });
+  // FEATURE: tapping a homework card (anywhere but check, subtask, or delete)
+  // opens the edit modal.
   document.getElementById('hw-list').addEventListener('click', e => {
-    const check = e.target.closest('[data-hw-check]');
-    const del   = e.target.closest('[data-hw-del]');
+    const check   = e.target.closest('[data-hw-check]');
+    const del     = e.target.closest('[data-hw-del]');
     const subtask = e.target.closest('[data-hw-subtask]');
-    if (check) { toggleHomeworkDone(check.dataset.hwCheck); return; }
-    if (del)   { deleteHomework(del.dataset.hwDel); return; }
+    if (check)   { toggleHomeworkDone(check.dataset.hwCheck); return; }
+    if (del)     { confirmDeleteHomework(del.dataset.hwDel); return; }
     if (subtask) { toggleHomeworkSubtask(subtask.dataset.hwSubtask, Number(subtask.dataset.hwSubtaskIndex)); return; }
-    const card  = e.target.closest('[data-hw-edit]');
+    const card = e.target.closest('[data-hw-edit]');
     if (card) openHwEditModal(card.dataset.hwEdit);
   });
-  // FEATURE: subject shortcut dropdown — picking an option instantly fills
-  // the Subject field AND pre-fills Title with "<Subject> - ", with the
-  // cursor parked right after the dash so you can type the specific task
-  // immediately. Picking the blank option again clears both — the title is
-  // only cleared if it still matches the auto-filled prefix untouched, so
-  // anything you've already typed past the dash is never wiped out.
-  // FIX: extracted into wireSubjectSelect() (see bottom of file) so the new
-  // edit-modal dropdown below can share the exact same behavior instead of
-  // duplicating it — each select/input pair only ever touches its own field.
   wireSubjectSelect('subject-dropdown', 'hw-subject', 'hw-title');
   wireSubjectSelect('hw-e-subject-dropdown', 'hw-e-subject', 'hw-e-title');
-  // FEATURE: quick due-date shortcut chips — tap to set the due date to
-  // no-date/today/tomorrow/in 2 days/next week without opening the date
-  // picker. FIX: extracted into wireDueChipRow() for the same reason as above.
   wireDueChipRow('due-chip-row', 'hw-due');
   wireDueChipRow('hw-e-due-chip-row', 'hw-e-due');
-  // FEATURE: press Enter while in Title or Subject to submit instantly —
-  // no need to reach for the Add button.
-  const hwTitleInput   = document.getElementById('hw-title');
-  const hwSubjectInput = document.getElementById('hw-subject');
-  [hwTitleInput, hwSubjectInput].forEach(input => {
+  // Press Enter while in Title or Subject to submit instantly
+  [document.getElementById('hw-title'), document.getElementById('hw-subject')].forEach(input => {
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        document.getElementById('hw-add-btn').click();
+        addHomework();
       }
     });
   });
-  // Same Enter-to-submit convenience inside the edit modal
   [document.getElementById('hw-e-title'), document.getElementById('hw-e-subject')].forEach(input => {
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        document.getElementById('hw-e-save-btn').click();
+        saveHwEdit();
       }
     });
   });
@@ -2232,10 +2341,11 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('sheet-close-hw-edit').addEventListener('click', closeHwEditModal);
   document.getElementById('hw-e-cancel-btn').addEventListener('click', closeHwEditModal);
   document.getElementById('hw-e-save-btn').addEventListener('click', saveHwEdit);
+  document.getElementById('hw-e-duplicate-btn').addEventListener('click', duplicateHomework);
   document.getElementById('hw-e-delete-btn').addEventListener('click', () => {
     const id = hwEditingId;
     closeHwEditModal(); // close first so the confirm dialog never stacks underneath it
-    if (id) deleteHomework(id);
+    if (id) confirmDeleteHomework(id);
   });
 
   // ── Network events ───────────────────────────────────────
@@ -2295,12 +2405,17 @@ window.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeEditModal(); closeSettingsModal(); _closeConfirm(); closeHwEditModal(); closePhotoLightbox(); }
-    // 'N' shortcut opens the Add form when no modal/input is active
+    // 'N' shortcut opens the Add form for the active tab when no modal/input is active
     if (e.key === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) {
       const _tag = document.activeElement?.tagName?.toLowerCase();
       const _inInput = ['input','textarea','select'].includes(_tag);
-      if (!_inInput && !anyModalOpen() && !document.getElementById('form-card').classList.contains('open')) {
-        e.preventDefault(); toggleForm();
+      if (!_inInput && !anyModalOpen()) {
+        const activeTab = document.querySelector('.tab-btn.active')?.id?.replace('tab-','');
+        if (activeTab === 'homework' && !document.getElementById('hw-form-card').classList.contains('open')) {
+          e.preventDefault(); toggleHwForm();
+        } else if (activeTab === 'txs' && !document.getElementById('form-card').classList.contains('open')) {
+          e.preventDefault(); toggleForm();
+        }
       }
     }
   });
@@ -2337,9 +2452,36 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!touch) return;
     if (touch.clientY - _ptrY > Math.max(60, window.innerHeight * 0.12)) {
       showToast('↻ Refreshing…');
-      await Promise.all([loadTransactions(), loadHomework()]);
+      syncLocalHomeworkFromStorage();
+      renderHomework();
+      await loadTransactions();
     }
   }, { passive: true });
+
+  // ── Live local-storage sync across tabs, PWA windows & BFCache restores ──
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === LS_HOMEWORK || e.key === 'money_homework_meta') {
+      syncLocalHomeworkFromStorage();
+    }
+    if (!e.key || e.key === LS_PLANNING || e.key === LS_CATS || e.key === LS_REC) {
+      customCats    = readJSON(LS_CATS, [], 'array');
+      recTemplates  = readJSON(LS_REC, [], 'array');
+      planningNotes = readJSON(LS_PLANNING, {}, 'object');
+      buildCategorySelects();
+      if (document.getElementById('panel-planning')?.classList.contains('open')) renderPlanning();
+    }
+    if (e.key === 'money_theme' && THEMES.includes(e.newValue)) {
+      applyTheme(e.newValue);
+      const ts = document.getElementById('theme-select');
+      if (ts) ts.value = e.newValue;
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncLocalHomeworkFromStorage();
+  });
+  window.addEventListener('pageshow', () => {
+    syncLocalHomeworkFromStorage();
+  });
 
   // ── Service worker ───────────────────────────────────────
   if ('serviceWorker' in navigator) {
@@ -2386,6 +2528,9 @@ function loadSettings() {
   customCats    = readJSON(LS_CATS, [], 'array');
   recTemplates  = readJSON(LS_REC, [], 'array');
   planningNotes = readJSON(LS_PLANNING, {}, 'object');
+  const savedSort = localStorage.getItem(LS_HW_SORT);
+  if (['due', 'priority', 'subject', 'newest'].includes(savedSort)) hwSort = savedSort;
+  loadLocalHomework();
 }
 function saveSettings() {
   writeStorage(LS_CATS,     JSON.stringify(customCats));
@@ -2473,7 +2618,9 @@ function initSupabase(url, key) {
     db = window.supabase.createClient(url, key);
     document.getElementById('setup-overlay').classList.remove('open');
     loadTransactions();
-    loadHomework();
+    // One-time seamless import of any pre-existing Supabase homework rows so
+    // upgrading never loses existing items; skipped forever once migrated.
+    migrateLegacyHomeworkFromServer();
   } catch { showToast('Connection failed — check credentials.'); }
 }
 
@@ -2889,7 +3036,7 @@ function makeFocusTrap(backdropId) {
     if (e.key !== 'Tab') return;
     const bd = document.getElementById(backdropId);
     if (!bd.classList.contains('open')) return;
-    const sel = 'button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    const sel = 'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
     const focusable = Array.from(bd.querySelectorAll(sel)).filter(el => el.offsetParent !== null);
     if (!focusable.length) return;
     const first = focusable[0], last = focusable[focusable.length - 1];
@@ -3340,6 +3487,9 @@ function switchTab(tab) {
   if (tab !== 'txs' && document.getElementById('form-card').classList.contains('open')) {
     toggleForm();
   }
+  if (tab !== 'homework' && document.getElementById('hw-form-card')?.classList.contains('open')) {
+    toggleHwForm();
+  }
   ['txs','homework','planning','charts'].forEach(t => {
     const tabBtn   = document.getElementById('tab-'   + t);
     const panelEl  = document.getElementById('panel-' + t);
@@ -3357,7 +3507,16 @@ function switchTab(tab) {
     if (_sc)  _sc.style.display  = searchQ ? 'block' : 'none';
     if (_sic) _sic.style.display = searchQ ? 'none'  : 'block';
   }
-  if (tab === 'homework') renderHomework();
+  if (tab === 'homework') {
+    const _hsi  = document.getElementById('hw-search-input');
+    const _hsc  = document.getElementById('hw-search-clear');
+    const _hsic = document.getElementById('hw-search-icon');
+    if (_hsi)  _hsi.value = hwSearchQ;
+    if (_hsc)  _hsc.style.display  = hwSearchQ ? 'block' : 'none';
+    if (_hsic) _hsic.style.display = hwSearchQ ? 'none'  : 'block';
+    syncLocalHomeworkFromStorage();
+    renderHomework();
+  }
   if (tab === 'planning') renderPlanning();
   if (tab === 'charts')   renderCharts();
 }
@@ -3703,14 +3862,196 @@ function setFilter(f) {
 }
 
 /* ══════════════════════════════════════════════════════════
-   HOMEWORK
+   HOMEWORK — 100% LOCAL STORAGE (INSTANT & OFFLINE-READY)
 ══════════════════════════════════════════════════════════ */
-function getHomeworkMeta(id) { return homeworkMeta[String(id)] || { priority: 'medium', subtasks: [] }; }
-function saveHomeworkMeta() { writeStorage('money_homework_meta', JSON.stringify(homeworkMeta)); }
-function setHomeworkMeta(id, changes) {
-  homeworkMeta[String(id)] = { ...getHomeworkMeta(id), ...changes };
-  saveHomeworkMeta();
+const BUILTIN_HW_SUBJECTS = new Set([
+  'Math Lecture', 'Math Tutorial',
+  'Chemistry Lecture', 'Chemistry Tutorial', 'Chemistry Report',
+  'Physics Lecture', 'Physics Tutorial', 'Physics Report',
+  'Computer Science Lecture', 'Computer Science Tutorial'
+]);
+
+function makeHomeworkId() {
+  return 'hw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
 }
+
+function sanitizeHwId(rawId) {
+  const cleaned = String(rawId ?? '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  return cleaned || makeHomeworkId();
+}
+
+function normaliseHomeworkItem(raw, legacyMetaMap = homeworkMeta) {
+  if (!raw || typeof raw !== 'object') return null;
+  const title = String(raw.title ?? '').trim();
+  if (!title) return null;
+  const id = sanitizeHwId(raw.id);
+  const legacy = (legacyMetaMap && typeof legacyMetaMap === 'object')
+    ? (legacyMetaMap[String(raw.id)] || legacyMetaMap[id] || {})
+    : {};
+  const priority = ['high', 'medium', 'low'].includes(raw.priority)
+    ? raw.priority
+    : (['high', 'medium', 'low'].includes(legacy.priority) ? legacy.priority : 'medium');
+  const rawSubtasks = Array.isArray(raw.subtasks)
+    ? raw.subtasks
+    : (Array.isArray(legacy.subtasks) ? legacy.subtasks : []);
+  const subtasks = rawSubtasks
+    .filter(s => s && String(s.text ?? '').trim())
+    .map(s => ({ text: String(s.text).trim(), done: Boolean(s.done) }));
+  const done = Boolean(raw.done);
+  const dueRaw = raw.due_date ? String(raw.due_date).trim() : '';
+  const due_date = isValidISODate(dueRaw) ? dueRaw : null;
+  const subject = raw.subject ? String(raw.subject).trim() || null : null;
+  const notes = raw.notes != null
+    ? String(raw.notes).trim()
+    : (legacy.notes ? String(legacy.notes).trim() : '');
+  const created_at = raw.created_at || legacy.createdAt || null;
+  const completed_at = done ? (raw.completed_at || legacy.completedAt || null) : null;
+  const updated_at = raw.updated_at || created_at || new Date().toISOString();
+  const item = { id, title, subject, due_date, done, priority, subtasks, notes, created_at, completed_at, updated_at };
+  if (raw._editedLocally) item._editedLocally = true;
+  return item;
+}
+
+function saveHomework() {
+  const json = JSON.stringify(homework);
+  _lastSavedHomeworkJSON = json;
+  writeStorage(LS_HOMEWORK, json);
+  refreshCustomSubjectOptions();
+}
+
+function loadLocalHomework() {
+  const raw = localStorage.getItem(LS_HOMEWORK);
+  if (raw !== null) {
+    _lastSavedHomeworkJSON = raw;
+    homework = readJSON(LS_HOMEWORK, [], 'array')
+      .map(item => normaliseHomeworkItem(item, homeworkMeta))
+      .filter(Boolean);
+  } else {
+    homework = [];
+    // Seamless upgrade path: pull any cached homework response immediately
+    migrateLegacyHomeworkFromCache();
+  }
+}
+
+function syncLocalHomeworkFromStorage() {
+  try {
+    const raw = localStorage.getItem(LS_HOMEWORK);
+    if (raw === null || raw === _lastSavedHomeworkJSON) return;
+    _lastSavedHomeworkJSON = raw;
+    homeworkMeta = readJSON('money_homework_meta', homeworkMeta, 'object');
+    homework = readJSON(LS_HOMEWORK, [], 'array')
+      .map(item => normaliseHomeworkItem(item, homeworkMeta))
+      .filter(Boolean);
+    refreshCustomSubjectOptions();
+    renderHomework();
+  } catch {}
+}
+
+async function migrateLegacyHomeworkFromCache() {
+  if (!window.caches) return;
+  try {
+    const cacheNames = await caches.keys();
+    let cachedRows = null;
+    for (const name of cacheNames) {
+      const cache = await caches.open(name);
+      const reqs = await cache.keys();
+      for (const req of reqs) {
+        if (req.url.includes('/rest/v1/homework')) {
+          const res = await cache.match(req);
+          if (res) {
+            const parsed = await res.json().catch(() => null);
+            if (Array.isArray(parsed) && parsed.length) { cachedRows = parsed; break; }
+          }
+        }
+      }
+      if (cachedRows) break;
+    }
+    if (!cachedRows) return;
+    const deletedLegacy = new Set(readJSON(LS_HW_DELETED_LEGACY, [], 'array').map(String));
+    const existingIds = new Set(homework.map(h => String(h.id)));
+    let added = 0;
+    cachedRows.forEach(row => {
+      const normalized = normaliseHomeworkItem(row, homeworkMeta);
+      if (!normalized || deletedLegacy.has(normalized.id) || existingIds.has(normalized.id)) return;
+      existingIds.add(normalized.id);
+      homework.push(normalized);
+      added++;
+    });
+    if (added > 0 || localStorage.getItem(LS_HOMEWORK) === null) {
+      saveHomework();
+      renderHomework();
+    }
+  } catch {}
+}
+
+async function migrateLegacyHomeworkFromServer() {
+  if (localStorage.getItem(LS_HW_MIGRATED) === '1') return;
+  if (!db || !navigator.onLine) return;
+  try {
+    const { data, error } = await db.from('homework').select('*').order('due_date', { ascending: true });
+    if (error) {
+      // If no homework table exists on this Supabase project, mark migrated so we never query again.
+      if (/relation|does not exist|42P01|PGRST/i.test(error.message || error.code || '')) {
+        writeStorage(LS_HW_MIGRATED, '1');
+      }
+      return;
+    }
+    const fetched = Array.isArray(data) ? data : [];
+    const deletedLegacy = new Set(readJSON(LS_HW_DELETED_LEGACY, [], 'array').map(String));
+    const byId = new Map(homework.map(h => [String(h.id), h]));
+    let changed = false;
+    fetched.forEach(row => {
+      const normalized = normaliseHomeworkItem(row, homeworkMeta);
+      if (!normalized || deletedLegacy.has(normalized.id)) return;
+      const existing = byId.get(normalized.id);
+      if (!existing) {
+        homework.push(normalized);
+        byId.set(normalized.id, normalized);
+        changed = true;
+      } else if (!existing._editedLocally) {
+        // Refresh unedited cache-seeded row once with authoritative server state
+        Object.assign(existing, normalized);
+        changed = true;
+      }
+    });
+    writeStorage(LS_HW_MIGRATED, '1');
+    try { localStorage.removeItem(LS_HW_DELETED_LEGACY); } catch {}
+    if (changed || localStorage.getItem(LS_HOMEWORK) === null) {
+      saveHomework();
+      renderHomework();
+    }
+  } catch {}
+}
+
+function recordLegacyHwDeletion(id) {
+  if (localStorage.getItem(LS_HW_MIGRATED) === '1' || String(id).startsWith('hw_')) return;
+  const list = readJSON(LS_HW_DELETED_LEGACY, [], 'array').map(String);
+  if (!list.includes(String(id))) {
+    list.push(String(id));
+    writeStorage(LS_HW_DELETED_LEGACY, JSON.stringify(list));
+  }
+}
+
+function refreshCustomSubjectOptions() {
+  const customSubjects = Array.from(new Set(
+    homework
+      .map(h => (h.subject || '').trim())
+      .filter(s => s && !BUILTIN_HW_SUBJECTS.has(s))
+  )).sort((a, b) => a.localeCompare(b));
+
+  const html = customSubjects.length
+    ? `<div class="subject-dropdown-group-label">Your subjects</div>` +
+      customSubjects.map(s =>
+        `<button type="button" class="subject-dropdown-option" role="option" data-value="${esc(s)}">${esc(s)}</button>`
+      ).join('')
+    : '';
+
+  ['hw-custom-subjects-group', 'hw-e-custom-subjects-group'].forEach(groupId => {
+    const el = document.getElementById(groupId);
+    if (el) el.innerHTML = html;
+  });
+}
+
 function normaliseSubtasks(value) {
   return String(value || '').split('\n').map(text => text.trim()).filter(Boolean).map(text => ({ text, done: false }));
 }
@@ -3719,83 +4060,194 @@ function mergeSubtasks(value, existing) {
   const completedByText = new Set((existing || []).filter(task => task.done).map(task => task.text));
   return normaliseSubtasks(value).map(task => ({ ...task, done: completedByText.has(task.text) }));
 }
-function priorityRank(h) { return ({ high: 0, medium: 1, low: 2 })[getHomeworkMeta(h.id).priority] ?? 1; }
-function priorityLabel(h) { return getHomeworkMeta(h.id).priority || 'medium'; }
+function priorityRank(h) { return ({ high: 0, medium: 1, low: 2 })[h.priority || 'medium'] ?? 1; }
+function priorityLabel(h) { return ['high', 'medium', 'low'].includes(h.priority) ? h.priority : 'medium'; }
+
+function diffDaysISO(dueStr, todayISO) {
+  const m1 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dueStr || '');
+  const m2 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(todayISO || '');
+  if (!m1 || !m2) return 0;
+  const utc1 = Date.UTC(+m1[1], +m1[2] - 1, +m1[3]);
+  const utc2 = Date.UTC(+m2[1], +m2[2] - 1, +m2[3]);
+  return Math.round((utc1 - utc2) / 86400000);
+}
+
+function formatShortHwDate(dateStr, includeWeekday = false) {
+  if (!dateStr) return '';
+  const dt = new Date(dateStr + 'T00:00:00');
+  if (isNaN(dt)) return dateStr;
+  const opts = { day: 'numeric', month: 'short' };
+  if (includeWeekday) opts.weekday = 'short';
+  if (dt.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+  return dt.toLocaleDateString('en-MY', opts);
+}
+
 function formatCompletedAt(value) {
   if (!value) return '';
   const d = new Date(value);
-  return isNaN(d) ? '' : `Completed ${d.toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  if (isNaN(d)) return '';
+  if (localDateKey(d) === todayStr()) return 'Completed today';
+  const opts = { day: 'numeric', month: 'short' };
+  if (d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+  return `Completed ${d.toLocaleDateString('en-MY', opts)}`;
 }
-async function loadHomework() {
-  if (!db) return;
-  try {
-    const { data, error } = await db.from('homework').select('*').order('due_date', { ascending: true });
-    if (error) throw error;
-    const fetched = data || [];
-    fetched.forEach(item => {
-      const itemIdStr = String(item.id);
-      if (hwUpdatesInFlight.has(itemIdStr)) {
-        const local = homework.find(x => String(x.id) === itemIdStr);
-        if (local) {
-          item.done = local.done;
-        }
-      }
-    });
-    homework = fetched;
-    renderHomework();
-  } catch (e) {
-    if (navigator.onLine) showToast('Could not load homework: ' + (e?.message || 'Unknown'));
+
+function formatHwDueInfo(h, today) {
+  if (h.done) {
+    const doneText = formatCompletedAt(h.completed_at);
+    if (doneText) return { text: doneText, cls: '' };
+    if (h.due_date) return { text: `Due ${formatShortHwDate(h.due_date)}`, cls: '' };
+    return { text: 'Completed', cls: '' };
+  }
+  if (!h.due_date) return { text: 'No due date', cls: '' };
+  const diff = diffDaysISO(h.due_date, today);
+  if (diff < -1) return { text: `Overdue by ${Math.abs(diff)}d · ${formatShortHwDate(h.due_date)}`, cls: 'hw-overdue' };
+  if (diff === -1) return { text: 'Overdue · Yesterday', cls: 'hw-overdue' };
+  if (diff === 0) return { text: 'Due today', cls: 'hw-due-today' };
+  if (diff === 1) return { text: `Due tomorrow · ${formatShortHwDate(h.due_date)}`, cls: '' };
+  if (diff <= 6)  return { text: `In ${diff} days · ${formatShortHwDate(h.due_date, true)}`, cls: '' };
+  return { text: `Due ${formatShortHwDate(h.due_date)}`, cls: '' };
+}
+
+function toggleHwForm() {
+  const card = document.getElementById('hw-form-card');
+  const btn  = document.getElementById('hw-toggle-form-btn');
+  const open = card.classList.contains('open');
+  card.classList.toggle('open', !open);
+  btn.setAttribute('aria-expanded', String(!open));
+  document.getElementById('hw-add-icon').textContent = open ? '＋' : '✕';
+  document.getElementById('hw-add-text').textContent = open ? 'Add Homework' : 'Cancel';
+  if (!open) {
+    refreshCustomSubjectOptions();
+    document.getElementById('hw-title').focus();
+  } else {
+    clearHwForm();
   }
 }
+
+function clearHwForm() {
+  document.getElementById('hw-title').value = '';
+  document.getElementById('hw-subject').value = '';
+  document.getElementById('hw-priority').value = 'medium';
+  document.getElementById('hw-notes').value = '';
+  document.getElementById('hw-subtasks').value = '';
+  document.getElementById('hw-due').value = '';
+  syncSubjectSelect('subject-dropdown', 'hw-subject');
+  syncDueChipHighlight('due-chip-row', 'hw-due');
+}
+
 function setHwFilter(f) {
   hwFilter = f;
   document.querySelectorAll('[data-hwfilter]').forEach(b => b.classList.toggle('active', b.dataset.hwfilter === f));
   renderHomework();
 }
 
-// FIX: best-effort creation timestamp for sorting the undated tail of the
-// "Upcoming" list (homework with no due date, sorted after every dated
-// item — see getVisibleHomework). Supabase tables conventionally include
-// an auto-populated `created_at` column, which is what this relies on
-// primarily — if your `homework` table doesn't have one, add a
-// `created_at timestamptz default now()` column so this sorts correctly;
-// until then it falls back to numeric id order, which is right for a
-// typical auto-incrementing primary key but won't be meaningful for e.g.
-// random/UUID ids.
+function setHwSort(mode) {
+  hwSort = ['due', 'priority', 'subject', 'newest'].includes(mode) ? mode : 'due';
+  writeStorage(LS_HW_SORT, hwSort);
+  renderHomework();
+}
+
+function onHwSearch(val) {
+  hwSearchQ = String(val || '').trim();
+  const clearBtn = document.getElementById('hw-search-clear');
+  const iconEl   = document.getElementById('hw-search-icon');
+  if (clearBtn) clearBtn.style.display = hwSearchQ ? 'block' : 'none';
+  if (iconEl)   iconEl.style.display   = hwSearchQ ? 'none'  : 'block';
+  renderHomework();
+}
+
+function clearHwSearch() {
+  const input = document.getElementById('hw-search-input');
+  if (input) { input.value = ''; input.focus(); }
+  onHwSearch('');
+}
+
 function hwCreatedAtMs(h) {
   if (h.created_at) {
     const t = new Date(h.created_at).getTime();
     if (!isNaN(t)) return t;
   }
+  const m = /^hw_(\d+)_/.exec(String(h.id || ''));
+  if (m) return Number(m[1]);
   const n = Number(h.id);
   return isNaN(n) ? 0 : n;
 }
 
-// FIX: centralizes filter + sort logic per tab (previously only a filter,
-// with sorting left to whatever order the initial query happened to return
-// and a fragile in-place sort in addHomework() — see below).
+function compareDueDatesAsc(a, b) {
+  if (!a.due_date && !b.due_date) return 0;
+  if (!a.due_date) return 1;
+  if (!b.due_date) return -1;
+  return a.due_date < b.due_date ? -1 : (a.due_date > b.due_date ? 1 : 0);
+}
+
 function sortHomeworkItems(list) {
   return list.slice().sort((a, b) => {
     if (a.done !== b.done) return a.done ? 1 : -1;
-    if (a.done && b.done) return (getHomeworkMeta(b.id).completedAt || '').localeCompare(getHomeworkMeta(a.id).completedAt || '');
-    if (!a.done && priorityRank(a) !== priorityRank(b)) return priorityRank(a) - priorityRank(b);
-    if (!a.due_date && !b.due_date) return hwCreatedAtMs(a) - hwCreatedAtMs(b);
-    if (!a.due_date) return 1;
-    if (!b.due_date) return -1;
-    if (a.due_date !== b.due_date) return a.due_date < b.due_date ? -1 : 1;
+    if (a.done && b.done) {
+      const cmpDone = (b.completed_at || '').localeCompare(a.completed_at || '');
+      if (cmpDone !== 0) return cmpDone;
+      return hwCreatedAtMs(b) - hwCreatedAtMs(a);
+    }
+    if (hwSort === 'priority') {
+      if (priorityRank(a) !== priorityRank(b)) return priorityRank(a) - priorityRank(b);
+      const cmpDue = compareDueDatesAsc(a, b);
+      if (cmpDue !== 0) return cmpDue;
+      return hwCreatedAtMs(a) - hwCreatedAtMs(b);
+    }
+    if (hwSort === 'subject') {
+      const sa = (a.subject || '\uffff').toLowerCase();
+      const sb = (b.subject || '\uffff').toLowerCase();
+      if (sa !== sb) return sa.localeCompare(sb);
+      const cmpDue = compareDueDatesAsc(a, b);
+      if (cmpDue !== 0) return cmpDue;
+      return priorityRank(a) - priorityRank(b);
+    }
+    if (hwSort === 'newest') {
+      return hwCreatedAtMs(b) - hwCreatedAtMs(a);
+    }
+    // Default 'due': earliest due dates (overdue & due today) surface right at the top,
+    // tie-broken by priority, with undated items ordered by priority then creation time.
+    const cmpDue = compareDueDatesAsc(a, b);
+    if (cmpDue !== 0) return cmpDue;
+    if (priorityRank(a) !== priorityRank(b)) return priorityRank(a) - priorityRank(b);
     return hwCreatedAtMs(a) - hwCreatedAtMs(b);
   });
 }
 
 function getVisibleHomework() {
+  const today = todayStr();
+  let list;
   switch (hwFilter) {
     case 'upcoming':
-      return sortHomeworkItems(homework.filter(h => !h.done));
+      list = homework.filter(h => !h.done);
+      break;
+    case 'later':
+      list = homework.filter(h => !h.done && (!h.due_date || h.due_date > today));
+      break;
+    case 'today':
+      list = homework.filter(h => !h.done && h.due_date === today);
+      break;
+    case 'overdue':
+      list = homework.filter(h => !h.done && !!h.due_date && h.due_date < today);
+      break;
     case 'done':
-      return sortHomeworkItems(homework.filter(h => h.done));
+      list = homework.filter(h => h.done);
+      break;
     default:
-      return sortHomeworkItems(homework);
+      list = homework.slice();
+      break;
   }
+  if (hwSearchQ) {
+    const q = hwSearchQ.toLowerCase();
+    list = list.filter(h =>
+      (h.title || '').toLowerCase().includes(q) ||
+      (h.subject || '').toLowerCase().includes(q) ||
+      (h.notes || '').toLowerCase().includes(q) ||
+      (Array.isArray(h.subtasks) && h.subtasks.some(s => (s.text || '').toLowerCase().includes(q)))
+    );
+  }
+  return sortHomeworkItems(list);
 }
 
 function updateHomeworkBadge() {
@@ -3815,151 +4267,252 @@ function renderHomeworkSummary() {
   if (!summary) return;
   const today = todayStr();
   const active = homework.filter(h => !h.done);
-  const overdue = active.filter(h => h.due_date && h.due_date < today).length;
+  const overdue  = active.filter(h => h.due_date && h.due_date < today).length;
   const dueToday = active.filter(h => h.due_date === today).length;
   const upcoming = active.filter(h => !h.due_date || h.due_date > today).length;
-  summary.innerHTML = `<div class="hw-summary-item overdue"><span class="hw-summary-count">${overdue}</span><span class="hw-summary-label">Overdue</span></div><div class="hw-summary-item today"><span class="hw-summary-count">${dueToday}</span><span class="hw-summary-label">Due today</span></div><div class="hw-summary-item"><span class="hw-summary-count">${upcoming}</span><span class="hw-summary-label">Upcoming</span></div>`;
+  summary.innerHTML =
+    `<button type="button" class="hw-summary-item overdue${hwFilter === 'overdue' ? ' active' : ''}" data-hw-summary-filter="overdue" aria-pressed="${hwFilter === 'overdue'}"><span class="hw-summary-count">${overdue}</span><span class="hw-summary-label">Overdue</span></button>` +
+    `<button type="button" class="hw-summary-item today${hwFilter === 'today' ? ' active' : ''}" data-hw-summary-filter="today" aria-pressed="${hwFilter === 'today'}"><span class="hw-summary-count">${dueToday}</span><span class="hw-summary-label">Due today</span></button>` +
+    `<button type="button" class="hw-summary-item${hwFilter === 'later' ? ' active' : ''}" data-hw-summary-filter="later" aria-pressed="${hwFilter === 'later'}"><span class="hw-summary-count">${upcoming}</span><span class="hw-summary-label">Upcoming</span></button>`;
+}
+
+function updateHwFilterCountsAndActions() {
+  const doneCount = homework.filter(h => h.done).length;
+  const activeCount = homework.length - doneCount;
+  const upcomingBtn = document.querySelector('[data-hwfilter="upcoming"]');
+  const doneBtn     = document.querySelector('[data-hwfilter="done"]');
+  if (upcomingBtn) upcomingBtn.textContent = activeCount > 0 ? `Active (${activeCount})` : 'Active';
+  if (doneBtn)     doneBtn.textContent     = doneCount > 0   ? `Completed (${doneCount})` : 'Completed';
+
+  const clearBtn = document.getElementById('hw-clear-done-btn');
+  if (clearBtn) {
+    clearBtn.style.display = (doneCount > 0 && (hwFilter === 'done' || hwFilter === 'all')) ? 'inline-flex' : 'none';
+  }
+}
+
+function displayHomeworkTitle(h) {
+  const title = String(h.title || '');
+  const subject = String(h.subject || '').trim();
+  if (!subject) return title;
+  const prefix = subject + ' - ';
+  if (title.toLowerCase().startsWith(prefix.toLowerCase()) && title.length > prefix.length) {
+    const rest = title.slice(prefix.length).trim();
+    if (rest) return rest;
+  }
+  return title;
 }
 
 function renderHomework() {
   updateHomeworkBadge();
   renderHomeworkSummary();
+  updateHwFilterCountsAndActions();
   const list = document.getElementById('hw-list');
   if (!list) return;
   const today = todayStr();
   const items = getVisibleHomework();
 
-  // Rebuild the delete-callback map fresh each render (same no-eval pattern,
-  // and same ordering, as renderList()/txDeleteCallbacks) — cleared before
-  // the empty-state check so no stale callbacks ever linger.
   Object.keys(hwDeleteCallbacks).forEach(k => delete hwDeleteCallbacks[k]);
-  items.forEach(h => { hwDeleteCallbacks[h.id] = (onCancel) => deleteHomework(h.id, onCancel); });
+  items.forEach(h => { hwDeleteCallbacks[h.id] = (onCancel) => confirmDeleteHomework(h.id, onCancel); });
 
   if (!items.length) {
-    const msgs = {
-      upcoming: 'Nothing due. 🎉',
-      done:     'No completed homework yet.',
-      all:      'No homework yet.<br>Add your first item above.'
-    };
-    list.innerHTML = `<div class="empty-state"><div class="icon">📚</div><p>${msgs[hwFilter] || msgs.all}</p></div>`;
+    let msg;
+    if (hwSearchQ) {
+      msg = `No homework matching "${esc(hwSearchQ)}"`;
+    } else {
+      const msgs = {
+        upcoming: 'All caught up — nothing pending! 🎉',
+        later:    'No upcoming homework beyond today. 🎉',
+        today:    'Nothing due today. 🎉',
+        overdue:  'No overdue homework — nice work! ✨',
+        done:     'No completed homework yet.',
+        all:      'No homework yet.<br>Tap "Add Homework" above to start.'
+      };
+      msg = msgs[hwFilter] || msgs.all;
+    }
+    list.innerHTML = `<div class="empty-state"><div class="icon">📚</div><p>${msg}</p></div>`;
     return;
   }
+
   list.innerHTML = items.map(h => {
-    // FIX: guard on h.due_date being truthy first — with due dates now
-    // nullable, "" or null compared with < / > against today's date string
-    // can't be trusted to just fall out false across every JS engine, and
-    // an item with no due date should never be able to read as overdue.
-    const overdue = !h.done && !!h.due_date && h.due_date < today;
-    const dueText = h.due_date ? `Due ${formatDate(h.due_date)}` : 'No due date';
-    const meta = getHomeworkMeta(h.id);
-    const priority = priorityLabel(h);
-    const subtasks = Array.isArray(meta.subtasks) ? meta.subtasks : [];
+    const isOverdue  = !h.done && !!h.due_date && h.due_date < today;
+    const isDueToday = !h.done && h.due_date === today;
+    const dueInfo    = formatHwDueInfo(h, today);
+    const priority   = priorityLabel(h);
+    const subtasks   = Array.isArray(h.subtasks) ? h.subtasks : [];
     const doneSubtasks = subtasks.filter(task => task.done).length;
-    const completedText = h.done ? formatCompletedAt(meta.completedAt) : '';
+    const pct = subtasks.length ? Math.round((doneSubtasks / subtasks.length) * 100) : 0;
+    const shownTitle = displayHomeworkTitle(h);
+    const cardStateCls = h.done ? ' hw-done' : (isOverdue ? ' is-overdue' : (isDueToday ? ' is-due-today' : ''));
     return `
-    <div class="hw-wrapper" id="hw-wrap-${h.id}">
-      <div class="hw-swipe-bg" id="hw-bg-${h.id}"><span class="bin-icon">${BIN_SVG}</span></div>
-      <div class="hw-card${h.done ? ' hw-done' : ''}" id="hw-card-${h.id}" data-hw-edit="${h.id}">
-        <button class="hw-check" data-hw-check="${h.id}" aria-label="${h.done ? 'Mark incomplete' : 'Mark complete'}">${h.done ? '✓' : ''}</button>
+    <div class="hw-wrapper" id="hw-wrap-${esc(h.id)}">
+      <div class="hw-swipe-bg" id="hw-bg-${esc(h.id)}"><span class="bin-icon">${BIN_SVG}</span></div>
+      <div class="hw-card${cardStateCls}" id="hw-card-${esc(h.id)}" data-hw-edit="${esc(h.id)}">
+        <button class="hw-check" type="button" data-hw-check="${esc(h.id)}" aria-label="${h.done ? 'Mark incomplete' : 'Mark complete'}">${h.done ? '✓' : ''}</button>
         <div class="hw-info">
-          <div class="hw-title">${esc(h.title)}</div>
-          <div class="hw-meta${overdue ? ' hw-overdue' : ''}">${overdue ? 'Overdue · ' : ''}${h.done && completedText ? completedText : dueText}<span class="hw-priority ${priority}">${esc(priority)}</span></div>
-          ${subtasks.length ? `<div class="hw-subtasks">${subtasks.map((task, index) => `<label class="hw-subtask${task.done ? ' done' : ''}" data-hw-subtask="${h.id}" data-hw-subtask-index="${index}"><input type="checkbox" ${task.done ? 'checked' : ''} /><span>${esc(task.text)}</span></label>`).join('')}</div><div class="hw-subtask-progress">${doneSubtasks}/${subtasks.length} subtasks complete</div>` : ''}
+          <div class="hw-title">${esc(shownTitle)}</div>
+          <div class="hw-meta">
+            ${h.subject ? `<span class="hw-subject-tag">${esc(h.subject)}</span>` : ''}
+            <span class="hw-due-text${dueInfo.cls ? ' ' + dueInfo.cls : ''}">${esc(dueInfo.text)}</span>
+            <span class="hw-priority ${priority}">${esc(priority)}</span>
+          </div>
+          ${h.notes ? `<div class="hw-notes-preview">${esc(h.notes)}</div>` : ''}
+          ${subtasks.length ? `
+            <div class="hw-subtasks">${subtasks.map((task, index) =>
+              `<button type="button" class="hw-subtask${task.done ? ' done' : ''}" data-hw-subtask="${esc(h.id)}" data-hw-subtask-index="${index}" aria-pressed="${task.done}">` +
+                `<span class="hw-subtask-box" aria-hidden="true">${task.done ? '✓' : ''}</span>` +
+                `<span>${esc(task.text)}</span>` +
+              `</button>`
+            ).join('')}</div>
+            <div class="hw-subtask-progress-wrap">
+              <div class="hw-subtask-bar" aria-hidden="true"><div class="hw-subtask-bar-fill" style="width:${pct}%"></div></div>
+              <span class="hw-subtask-progress">${doneSubtasks}/${subtasks.length} subtasks</span>
+            </div>` : ''}
         </div>
-        <button class="hw-del" data-hw-del="${h.id}" aria-label="Delete ${esc(h.title)}">${BIN_SVG}</button>
+        <button class="hw-del" type="button" data-hw-del="${esc(h.id)}" aria-label="Delete ${esc(h.title)}">${BIN_SVG}</button>
       </div>
     </div>`;
   }).join('');
 
-  // Wire up swipe-to-delete for each row (callbacks were already built above).
   items.forEach(h => {
     const bg = document.getElementById('hw-bg-' + h.id);
     if (bg) bg.addEventListener('click', () => hwDeleteCallbacks[h.id]());
   });
 }
-async function addHomework() {
-  if (!requireOnline()) return;
-  const title = document.getElementById('hw-title').value.trim();
-  const subject = document.getElementById('hw-subject').value.trim();
+
+function addHomework() {
+  const title    = document.getElementById('hw-title').value.trim();
+  const subject  = document.getElementById('hw-subject').value.trim();
   const priority = document.getElementById('hw-priority').value;
+  const notes    = document.getElementById('hw-notes').value.trim();
   const subtasks = normaliseSubtasks(document.getElementById('hw-subtasks').value);
-  // FIX: blank due-date field now means "no due date" (stored as null),
-  // instead of silently defaulting to today.
-  const due = document.getElementById('hw-due').value || null;
-  if (!title) { showToast('Enter a homework title'); return; }
-  if (!db) { showToast('Not connected'); return; }
-  const btn = document.getElementById('hw-add-btn');
-  btn.disabled = true; btn.textContent = 'Adding…';
-  try {
-    const payload = { title, subject: subject || null, due_date: due, done: false };
-    const { data, error } = await db.from('homework').insert([payload]).select();
-    if (error) throw error;
-    // FIX: no longer re-sorts the whole master array here (a due_date-based
-    // comparator doesn't have a sane answer for two null dates, and broke
-    // insertion order for the very list this ships alongside). renderHomework()
-    // now sorts freshly per active filter via getVisibleHomework() instead.
-    homework.push(data[0]);
-    setHomeworkMeta(data[0].id, { priority, subtasks, completedAt: null });
-    document.getElementById('hw-title').value = '';
-    document.getElementById('hw-subject').value = '';
-    document.getElementById('hw-priority').value = 'medium';
-    document.getElementById('hw-subtasks').value = '';
-    syncSubjectSelect('subject-dropdown', 'hw-subject');
-    document.getElementById('hw-due').value = '';
-    syncDueChipHighlight();
-    renderHomework();
-    updateHomeworkCache();
-    showToast('✓ Homework added');
-  } catch (e) { showToast('Error: ' + (e?.message || 'Unknown')); }
-  finally { btn.disabled = false; btn.textContent = '＋ Add homework'; }
+  const dueRaw   = document.getElementById('hw-due').value;
+  if (!title) { showToast('Enter a homework title'); document.getElementById('hw-title').focus(); return; }
+  if (dueRaw && !isValidISODate(dueRaw)) { showToast('Select a valid due date'); document.getElementById('hw-due').focus(); return; }
+
+  const nowIso = new Date().toISOString();
+  const item = {
+    id: makeHomeworkId(),
+    title,
+    subject: subject || null,
+    due_date: dueRaw || null,
+    done: false,
+    priority: ['high', 'medium', 'low'].includes(priority) ? priority : 'medium',
+    subtasks,
+    notes,
+    created_at: nowIso,
+    completed_at: null,
+    updated_at: nowIso,
+    _editedLocally: true
+  };
+  homework.push(item);
+  saveHomework();
+  if (document.getElementById('hw-form-card').classList.contains('open')) {
+    toggleHwForm();
+  } else {
+    clearHwForm();
+  }
+  // If user added an active task while viewing Completed archive, switch back so they see it immediately
+  if (hwFilter === 'done') setHwFilter('upcoming');
+  else renderHomework();
+  showToast('✓ Homework saved locally');
 }
-async function toggleHomeworkDone(id) {
+
+function toggleHomeworkDone(id) {
   const h = homework.find(x => String(x.id) === String(id));
   if (!h) return;
-  if (!requireOnline()) return;
-  const done = !h.done;
-  h.done = done; // optimistic
-  setHomeworkMeta(h.id, { completedAt: done ? new Date().toISOString() : null });
+  h.done = !h.done;
+  const nowIso = new Date().toISOString();
+  h.completed_at = h.done ? nowIso : null;
+  h.updated_at   = nowIso;
+  h._editedLocally = true;
+  saveHomework();
   renderHomework();
-  const idStr = String(h.id);
-  hwUpdatesInFlight.add(idStr);
-  try {
-    const { error } = await db.from('homework').update({ done }).eq('id', h.id);
-    if (error) throw error;
-    updateHomeworkCache();
-  } catch (e) {
-    h.done = !done; renderHomework();
-    setHomeworkMeta(h.id, { completedAt: h.done ? new Date().toISOString() : null });
-    showToast('Could not update: ' + (e?.message || 'Unknown'));
-  } finally {
-    hwUpdatesInFlight.delete(idStr);
-  }
 }
+
 function toggleHomeworkSubtask(id, index) {
-  const meta = getHomeworkMeta(id);
-  const subtasks = Array.isArray(meta.subtasks) ? meta.subtasks.slice() : [];
-  if (!subtasks[index]) return;
-  subtasks[index] = { ...subtasks[index], done: !subtasks[index].done };
-  setHomeworkMeta(id, { subtasks });
+  const h = homework.find(x => String(x.id) === String(id));
+  if (!h || !Array.isArray(h.subtasks) || !h.subtasks[index]) return;
+  h.subtasks = h.subtasks.slice();
+  h.subtasks[index] = { ...h.subtasks[index], done: !h.subtasks[index].done };
+  h.updated_at = new Date().toISOString();
+  h._editedLocally = true;
+  saveHomework();
   renderHomework();
 }
-function deleteHomework(id, onCancel) {
+
+function showHwUndoToast(label, removedItems) {
+  _undoPendingHwDelete = removedItems;
+  const toast = document.getElementById('toast');
+  toast.textContent = '';
+  const msgSpan = document.createElement('span');
+  msgSpan.textContent = label;
+  const undoBtn = document.createElement('button');
+  undoBtn.textContent = 'Undo';
+  undoBtn.type = 'button';
+  undoBtn.style.cssText = 'background:rgba(255,255,255,.2);border:none;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:12px;color:white;margin-left:10px;font-family:inherit;';
+  undoBtn.addEventListener('click', undoHomeworkDelete);
+  toast.appendChild(msgSpan);
+  toast.appendChild(undoBtn);
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    _undoPendingHwDelete = null;
+  }, 4500);
+}
+
+function undoHomeworkDelete() {
+  if (!_undoPendingHwDelete || !_undoPendingHwDelete.length) return;
+  const restored = _undoPendingHwDelete;
+  _undoPendingHwDelete = null;
+  clearTimeout(toastTimer);
+  const existingIds = new Set(homework.map(h => String(h.id)));
+  restored.forEach(item => {
+    if (!existingIds.has(String(item.id))) homework.push(item);
+  });
+  saveHomework();
+  renderHomework();
+  document.getElementById('toast').classList.remove('show');
+  showToast('↩ Homework restored');
+}
+
+function confirmDeleteHomework(id, onCancel) {
+  const h = homework.find(x => String(x.id) === String(id));
+  if (!h) { if (onCancel) onCancel(); return; }
   showConfirm(
-    'This homework item will be removed.',
-    async () => {
-      if (!requireOnline()) return;
-      const h = homework.find(x => String(x.id) === String(id));
-      if (!h) return;
-      const { error } = await db.from('homework').delete().eq('id', h.id);
-      if (error) { showToast('Error: ' + error.message); return; }
+    `"${displayHomeworkTitle(h)}" will be removed from your homework list.`,
+    () => {
+      const target = homework.find(x => String(x.id) === String(id));
+      if (!target) return;
+      recordLegacyHwDeletion(target.id);
       homework = homework.filter(item => String(item.id) !== String(id));
       delete homeworkMeta[String(id)];
-      saveHomeworkMeta();
+      writeStorage('money_homework_meta', JSON.stringify(homeworkMeta));
+      saveHomework();
       renderHomework();
-      updateHomeworkCache();
-      showToast('Homework removed');
+      showHwUndoToast(`Deleted "${displayHomeworkTitle(target)}"`, [target]);
     },
     { title: 'Delete homework?', confirmText: 'Delete', icon: BIN_SVG_RED, danger: true, onCancel }
+  );
+}
+
+function clearCompletedHomework() {
+  const completed = homework.filter(h => h.done);
+  if (!completed.length) return;
+  showConfirm(
+    `Remove ${completed.length} completed homework item${completed.length > 1 ? 's' : ''}? You can undo right after.`,
+    () => {
+      completed.forEach(item => {
+        recordLegacyHwDeletion(item.id);
+        delete homeworkMeta[String(item.id)];
+      });
+      homework = homework.filter(h => !h.done);
+      writeStorage('money_homework_meta', JSON.stringify(homeworkMeta));
+      saveHomework();
+      renderHomework();
+      showHwUndoToast(`Cleared ${completed.length} completed item${completed.length > 1 ? 's' : ''}`, completed);
+    },
+    { title: 'Clear completed homework?', confirmText: 'Clear all', icon: BIN_SVG_RED, danger: true }
   );
 }
 
@@ -3967,17 +4520,16 @@ function deleteHomework(id, onCancel) {
 function openHwEditModal(id) {
   const h = homework.find(x => String(x.id) === String(id));
   if (!h) return;
-  hwEditingId = id;
-  document.getElementById('hw-e-title').value   = h.title || '';
-  document.getElementById('hw-e-subject').value = h.subject || '';
-  document.getElementById('hw-e-due').value     = h.due_date || '';
+  hwEditingId = h.id;
+  refreshCustomSubjectOptions();
+  document.getElementById('hw-e-title').value    = h.title || '';
+  document.getElementById('hw-e-subject').value  = h.subject || '';
+  document.getElementById('hw-e-due').value      = h.due_date || '';
   document.getElementById('hw-e-priority').value = priorityLabel(h);
-  document.getElementById('hw-e-subtasks').value = subtasksToText(getHomeworkMeta(h.id).subtasks);
-  // FEATURE: "Added <date/time>" line — see formatAddedAt(). Hidden entirely
-  // if this row has no created_at (e.g. the homework table doesn't have that
-  // column yet — see the note above hwCreatedAtMs() for how to add it).
-  const addedEl    = document.getElementById('hw-e-added-at');
-  const addedText  = formatAddedAt(h.created_at);
+  document.getElementById('hw-e-notes').value    = h.notes || '';
+  document.getElementById('hw-e-subtasks').value = subtasksToText(h.subtasks);
+  const addedEl   = document.getElementById('hw-e-added-at');
+  const addedText = formatAddedAt(h.created_at);
   addedEl.textContent   = addedText ? `Added ${addedText}` : '';
   addedEl.style.display = addedText ? '' : 'none';
   syncSubjectSelect('hw-e-subject-dropdown', 'hw-e-subject');
@@ -3986,69 +4538,62 @@ function openHwEditModal(id) {
   document.body.style.overflow = 'hidden';
   setTimeout(() => document.getElementById('hw-e-title').focus(), 80);
 }
+
 function closeHwEditModal() {
   document.getElementById('hw-edit-backdrop').classList.remove('open');
   document.body.style.overflow = '';
   hwEditingId = null;
 }
-async function saveHwEdit() {
+
+function saveHwEdit() {
   if (!hwEditingId) return;
-  if (!requireOnline()) return;
   const title = document.getElementById('hw-e-title').value.trim();
-  if (!title) { showToast('Enter a homework title'); return; }
-  if (!db) { showToast('Not connected'); return; }
-  const h = homework.find(x => String(x.id) === String(hwEditingId));
-  if (!h) return;
-  const btn = document.getElementById('hw-e-save-btn');
-  btn.disabled = true; btn.textContent = 'Updating…';
-  try {
-    const updates = {
-      title,
-      subject: document.getElementById('hw-e-subject').value.trim() || null,
-      due_date: document.getElementById('hw-e-due').value || null
-    };
-    const { error } = await db.from('homework').update(updates).eq('id', h.id);
-    if (error) throw error;
-    const oldMeta = getHomeworkMeta(h.id);
-    setHomeworkMeta(h.id, {
-      priority: document.getElementById('hw-e-priority').value,
-      subtasks: mergeSubtasks(document.getElementById('hw-e-subtasks').value, oldMeta.subtasks)
-    });
-    const idx = homework.findIndex(x => String(x.id) === String(hwEditingId));
-    if (idx !== -1) homework[idx] = { ...homework[idx], ...updates };
-    renderHomework();
-    updateHomeworkCache();
-    closeHwEditModal();
-    showToast('✓ Homework updated');
-  } catch (e) { showToast('Error: ' + (e?.message || 'Unknown')); }
-  finally { btn.disabled = false; btn.textContent = 'Update'; }
+  const dueRaw = document.getElementById('hw-e-due').value;
+  if (!title) { showToast('Enter a homework title'); document.getElementById('hw-e-title').focus(); return; }
+  if (dueRaw && !isValidISODate(dueRaw)) { showToast('Select a valid due date'); document.getElementById('hw-e-due').focus(); return; }
+
+  const idx = homework.findIndex(x => String(x.id) === String(hwEditingId));
+  if (idx === -1) return;
+  const existing = homework[idx];
+  const priority = document.getElementById('hw-e-priority').value;
+  homework[idx] = {
+    ...existing,
+    title,
+    subject: document.getElementById('hw-e-subject').value.trim() || null,
+    due_date: dueRaw || null,
+    priority: ['high', 'medium', 'low'].includes(priority) ? priority : 'medium',
+    notes: document.getElementById('hw-e-notes').value.trim(),
+    subtasks: mergeSubtasks(document.getElementById('hw-e-subtasks').value, existing.subtasks),
+    updated_at: new Date().toISOString(),
+    _editedLocally: true
+  };
+  saveHomework();
+  renderHomework();
+  closeHwEditModal();
+  showToast('✓ Homework updated');
 }
 
-/* ─── CACHE UPDATE ────────────────────────────────────────── */
-async function updateHomeworkCache() {
-  if (!window.caches) return;
-  try {
-    const cacheNames = await caches.keys();
-    for (const cacheName of cacheNames) {
-      const cache = await caches.open(cacheName);
-      const reqs = await cache.keys();
-      for (const req of reqs) {
-        if (req.url.includes('/rest/v1/homework')) {
-          const res = new Response(JSON.stringify(homework), {
-            headers: {
-              'Content-Type': 'application/json',
-              // Supabase calls are cross-origin CORS requests; a synthetic
-              // response without this header is rejected by the browser even
-              // though it came straight from the service worker cache.
-              'Access-Control-Allow-Origin': '*',
-              'Cache-Control': 'no-cache'
-            }
-          });
-          await cache.put(req, res);
-        }
-      }
-    }
-  } catch (e) {}
+function duplicateHomework() {
+  if (!hwEditingId) return;
+  const h = homework.find(x => String(x.id) === String(hwEditingId));
+  if (!h) return;
+  const nowIso = new Date().toISOString();
+  const copy = {
+    ...h,
+    id: makeHomeworkId(),
+    done: false,
+    completed_at: null,
+    created_at: nowIso,
+    updated_at: nowIso,
+    subtasks: (h.subtasks || []).map(s => ({ text: s.text, done: false })),
+    _editedLocally: true
+  };
+  closeHwEditModal();
+  homework.push(copy);
+  saveHomework();
+  if (hwFilter === 'done') setHwFilter('upcoming');
+  else renderHomework();
+  showToast('✓ Homework duplicated');
 }
 
 /* ─── CSV EXPORT ──────────────────────────────────────────── */
@@ -4246,11 +4791,9 @@ function removeRecTemplate(i) {
 
 /* ─── SETTINGS BACKUP — FIX: new feature ─────────────────── */
 function exportSettings() {
-  // FIX: homework priorities/subtasks and the chosen theme used to be left
-  // out of the backup, so a restore silently lost them.
   const data = {
-    version: 2, exported: new Date().toISOString(),
-    customCats, recTemplates, planningNotes, homeworkMeta,
+    version: 3, exported: new Date().toISOString(),
+    customCats, recTemplates, planningNotes, homework, homeworkMeta,
     theme: document.documentElement.getAttribute('data-theme')
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -4276,15 +4819,25 @@ function importSettings(file) {
       const recs  = Array.isArray(data.recTemplates) ? data.recTemplates : null;
       const notes = (data.planningNotes && typeof data.planningNotes === 'object' && !Array.isArray(data.planningNotes)) ? data.planningNotes : null;
       const meta  = (data.homeworkMeta && typeof data.homeworkMeta === 'object' && !Array.isArray(data.homeworkMeta)) ? data.homeworkMeta : null;
-      if (!cats && !recs && !notes && !meta) { showToast('Unrecognised settings file'); return; }
+      const hwArr = Array.isArray(data.homework) ? data.homework : null;
+      if (!cats && !recs && !notes && !meta && !hwArr) { showToast('Unrecognised settings file'); return; }
 
       showConfirm(
-        'Categories, planning notes, homework details and recurring templates will be replaced.',
+        'Categories, homework, planning notes and recurring templates will be replaced.',
         () => {
           if (cats)  customCats    = cats;
           if (recs)  recTemplates  = recs;
           if (notes) planningNotes = notes;
-          if (meta)  { homeworkMeta = meta; saveHomeworkMeta(); }
+          if (meta)  { homeworkMeta = meta; writeStorage('money_homework_meta', JSON.stringify(homeworkMeta)); }
+          if (hwArr) {
+            homework = hwArr.map(item => normaliseHomeworkItem(item, meta || homeworkMeta)).filter(Boolean);
+            writeStorage(LS_HW_MIGRATED, '1');
+            saveHomework();
+          } else if (meta) {
+            // v2 backup compatibility: apply imported meta onto any existing homework items
+            homework = homework.map(item => normaliseHomeworkItem({ ...item, priority: undefined, subtasks: undefined, completed_at: undefined }, meta)).filter(Boolean);
+            saveHomework();
+          }
           if (THEMES.includes(data.theme)) {
             setTheme(data.theme);
             document.getElementById('theme-select').value = data.theme;
@@ -4293,8 +4846,8 @@ function importSettings(file) {
           buildCategorySelects();
           renderCustomCatsList();
           renderRecurringList();
+          renderHomework();
           if (document.getElementById('panel-planning').classList.contains('open')) renderPlanning();
-          if (document.getElementById('panel-homework').classList.contains('open')) renderHomework();
           showToast('✓ Settings imported');
         },
         { title: 'Import settings?', confirmText: 'Import', icon: '⬇', danger: false }
@@ -4443,16 +4996,11 @@ function wireSubjectSelect(dropdownId, subjectInputId, titleInputId) {
   const toggle     = dropdown.querySelector('.subject-dropdown-toggle');
   const toggleText = dropdown.querySelector('.subject-dropdown-toggle-text');
   const menu       = dropdown.querySelector('.subject-dropdown-menu');
-  const options    = Array.from(dropdown.querySelectorAll('.subject-dropdown-option'));
   const subject    = document.getElementById(subjectInputId);
   const title      = document.getElementById(titleInputId);
-  const optionValues = options.map(o => o.dataset.value).filter(Boolean);
+  const getOptions = () => Array.from(dropdown.querySelectorAll('.subject-dropdown-option'));
+  const getOptionValues = () => getOptions().map(o => o.dataset.value).filter(Boolean);
 
-  // Panel is position:fixed, so its coordinates come from the toggle's
-  // current on-screen rect rather than normal CSS flow — this keeps it
-  // from being clipped by a scrolling ancestor (e.g. the edit-modal's
-  // .sheet) and lets it shrink itself to whatever room is actually left
-  // below the toggle on short screens.
   function positionMenu() {
     const r = toggle.getBoundingClientRect();
     const availableBelow = window.innerHeight - r.bottom - 12;
@@ -4462,6 +5010,8 @@ function wireSubjectSelect(dropdownId, subjectInputId, titleInputId) {
     menu.style.maxHeight = Math.max(120, Math.min(260, availableBelow)) + 'px';
   }
   function openMenu() {
+    refreshCustomSubjectOptions();
+    applyValue(getOptionValues().includes(subject.value) ? subject.value : '', false);
     positionMenu();
     dropdown.classList.add('open');
     toggle.setAttribute('aria-expanded', 'true');
@@ -4470,11 +5020,11 @@ function wireSubjectSelect(dropdownId, subjectInputId, titleInputId) {
     dropdown.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
   }
-  function applyValue(value) {
-    subject.value = value;
+  function applyValue(value, writeInput = true) {
+    if (writeInput) subject.value = value;
     toggleText.textContent = value || 'Select a subject…';
     toggle.classList.toggle('placeholder', !value);
-    options.forEach(o => {
+    getOptions().forEach(o => {
       const isSelected = o.dataset.value === value;
       o.classList.toggle('selected', isSelected);
       o.setAttribute('aria-selected', String(isSelected));
@@ -4485,51 +5035,39 @@ function wireSubjectSelect(dropdownId, subjectInputId, titleInputId) {
   toggle.addEventListener('click', () => {
     dropdown.classList.contains('open') ? closeMenu() : openMenu();
   });
-  options.forEach(opt => {
-    opt.addEventListener('click', () => {
-      const value = opt.dataset.value;
-      // FIX: only ever auto-fill Title when it's blank or still exactly matches
-      // an earlier auto-filled prefix from one of this dropdown's own options —
-      // i.e. never overwrite text the person actually typed. Matters most in the
-      // edit modal, where Title starts out holding the item's real saved name.
-      const titleIsAutoFillable = title.value === '' || optionValues.some(v => title.value === v + ' - ');
-      if (!value) {
-        const oldPrefix = (dropdown.dataset.prevValue || '') + ' - ';
-        if (title.value === oldPrefix) title.value = '';
-      } else if (titleIsAutoFillable) {
-        title.value = value + ' - ';
-      }
-      applyValue(value);
-      closeMenu();
-      if (value) {
-        title.focus();
-        const caret = title.value.length;
-        title.setSelectionRange(caret, caret);
-      }
-    });
+  // Event delegation on menu so dynamically populated "Your subjects" options work seamlessly
+  menu.addEventListener('click', e => {
+    const opt = e.target.closest('.subject-dropdown-option');
+    if (!opt) return;
+    const value = opt.dataset.value;
+    const optionValues = getOptionValues();
+    const prevPrefix = dropdown.dataset.prevValue ? dropdown.dataset.prevValue + ' - ' : '';
+    const titleIsAutoFillable = title.value === '' || (prevPrefix && title.value === prevPrefix) || optionValues.some(v => title.value === v + ' - ');
+    if (!value) {
+      if (prevPrefix && title.value === prevPrefix) title.value = '';
+    } else if (titleIsAutoFillable) {
+      title.value = value + ' - ';
+    }
+    applyValue(value);
+    closeMenu();
+    if (value) {
+      title.focus();
+      const caret = title.value.length;
+      title.setSelectionRange(caret, caret);
+    }
   });
-  // Close on an outside tap, a page scroll, or a resize (e.g. orientation
-  // change) so the panel never lingers open in a stale position.
   document.addEventListener('click', e => {
     if (dropdown.classList.contains('open') && !dropdown.contains(e.target)) closeMenu();
   });
   document.addEventListener('scroll', e => {
-    // FIX: only close for a scroll OUTSIDE the menu (page/.sheet scrolling
-    // out from under it). Without the menu.contains(e.target) check, this
-    // capture-phase listener also caught the menu's OWN internal scroll —
-    // since scroll events fire during capture regardless of bubbling — so
-    // browsing the subject list closed the panel mid-touch, and the still-
-    // pending tap resolved as a selection instead of a scroll.
     if (dropdown.classList.contains('open') && !menu.contains(e.target)) closeMenu();
   }, true);
   window.addEventListener('resize', () => {
     if (dropdown.classList.contains('open')) closeMenu();
   });
-  // Keep the dropdown's selection in sync if the person types/edits the
-  // field manually instead of picking from the list.
   subject.addEventListener('input', () => {
-    const match = optionValues.includes(subject.value) ? subject.value : '';
-    applyValue(match);
+    const match = getOptionValues().includes(subject.value) ? subject.value : '';
+    applyValue(match, false);
   });
 }
 // Used when a subject field is populated programmatically (e.g. opening the
