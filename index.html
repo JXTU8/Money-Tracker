@@ -352,6 +352,57 @@
       flex-shrink: 0; transition: color .15s, background .15s; font-family: inherit;
     }
     .plan-item-del:hover { color: var(--red); background: var(--red-light); }
+    .plan-agenda-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 11px 14px; margin-bottom: 12px;
+    }
+    .plan-agenda-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .plan-agenda-head.has-items { margin-bottom: 9px; }
+    .plan-agenda-title { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .plan-agenda-add-btn {
+      background: var(--green-light); border: 1px solid transparent; color: var(--green);
+      font: 600 11px/1.2 inherit; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .plan-agenda-add-btn:hover { border-color: var(--green); }
+    .plan-agenda-list { display: flex; flex-direction: column; gap: 7px; }
+    .plan-agenda-row {
+      display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+      border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
+    }
+    .plan-agenda-row.clickable { cursor: pointer; transition: border-color .15s; }
+    .plan-agenda-row.clickable:hover { border-color: var(--blue); }
+    .plan-agenda-row.is-done { opacity: .58; }
+    .plan-agenda-row.is-done .plan-agenda-row-title { text-decoration: line-through; }
+    .plan-agenda-row.is-overdue { border-left: 3px solid var(--red); }
+    .plan-agenda-row-body { flex: 1; min-width: 0; }
+    .plan-agenda-row-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .plan-agenda-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .plan-rec-icon {
+      width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+      background: var(--amber-light); color: var(--amber);
+    }
+    .plan-rec-amt { font-size: 13px; font-weight: 700; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .plan-rec-amt.income { color: var(--green); }
+    .plan-rec-amt.expense { color: var(--red); }
+    .plan-status-pill {
+      display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+      font-size: 10px; font-weight: 700;
+    }
+    .plan-status-pill.logged { background: var(--green-light); color: var(--green); }
+    .plan-status-pill.scheduled { background: var(--amber-light); color: var(--amber); }
+    .plan-item-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .plan-mini-badge {
+      display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px;
+      border-radius: 999px; font-size: 10px; font-weight: 600;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+    }
+    .plan-mini-badge.hw { background: var(--blue-light); border-color: transparent; color: var(--blue); }
+    .plan-mini-badge.hw-overdue { background: var(--red-light); border-color: transparent; color: var(--red); }
+    .plan-mini-badge.rec { background: var(--amber-light); border-color: transparent; color: var(--amber); }
 
     /* ─── ADD FORM ────────────────────────────────────────── */
     .add-btn {
@@ -381,6 +432,45 @@
     .quick-add-row { display: flex; gap: 5px; margin-top: 7px; }
     .quick-add-btn { flex: 1; padding: 7px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--card); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text); transition: all .12s; -webkit-tap-highlight-color: transparent; font-family: inherit; }
     .quick-add-btn:hover,.quick-add-btn:active { background: var(--green-light); border-color: var(--green); color: var(--green); }
+
+    /* ─── 1-TAP QUICK-LOG CHIPS ───────────────────────────── */
+    .quick-log-section { margin-bottom: 12px; display: none; }
+    .quick-log-section.show { display: block; }
+    .quick-log-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; padding: 0 2px; gap: 8px;
+    }
+    .quick-log-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .quick-log-actions { display: flex; align-items: center; gap: 6px; }
+    .quick-log-manage-btn {
+      background: none; border: none; color: var(--muted); font: 600 11px/1.2 inherit;
+      cursor: pointer; padding: 2px 7px; border-radius: 6px;
+    }
+    .quick-log-manage-btn:hover { color: var(--text); background: var(--card); }
+    .quick-log-manage-btn.active { color: var(--blue); background: var(--blue-light); }
+    .quick-log-row {
+      display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding-bottom: 2px;
+    }
+    .quick-log-row::-webkit-scrollbar { display: none; }
+    .quick-log-chip {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font: 500 12px/1.2 inherit;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(15,23,42,.04);
+      transition: border-color .15s, background .15s, transform .12s;
+    }
+    .quick-log-chip:hover { border-color: var(--green); }
+    .quick-log-chip:active { transform: scale(0.96); }
+    .quick-log-chip.pinned { border-color: color-mix(in srgb, var(--green) 42%, var(--border)); }
+    .quick-log-chip .ql-pin { font-size: 11px; line-height: 1; }
+    .quick-log-chip .ql-amt { font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; }
+    .quick-log-chip.income .ql-amt { color: var(--green); }
+    .quick-log-chip .ql-rm {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; border-radius: 50%; background: var(--red-light);
+      color: var(--red); font-size: 10px; font-weight: 700; margin-left: 1px;
+    }
     .recurring-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 11px; }
     .recurring-row input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; }
     .freq-select { display: none; }
@@ -764,6 +854,21 @@
       cursor: pointer; font-family: inherit; display: none; align-items: center; gap: 4px;
     }
     .hw-clear-done-btn:hover { background: var(--red-light); border-color: var(--red); }
+    .hw-form-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .hw-form-header h3 { margin-bottom: 0; }
+    .hw-top-cancel-btn {
+      padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); font: 600 12px/1.2 inherit; cursor: pointer;
+    }
+    .hw-top-cancel-btn:hover { background: var(--bg); color: var(--text); }
+    .hw-header-save-btn {
+      padding: 6px 13px; border-radius: 8px; border: none;
+      background: var(--green); color: #fff; font: 700 13px/1.2 inherit; cursor: pointer;
+    }
+    .hw-header-save-btn:disabled { opacity: .5; cursor: not-allowed; }
+    [data-theme="dark"] .hw-header-save-btn { background: #087f5b; color: #fff; }
+    [data-theme="clove"] .hw-header-save-btn { background: linear-gradient(100deg, #761852, #a9289b); color: #fff; }
+    [data-theme="hush"] .hw-header-save-btn { background: linear-gradient(100deg, #8BEE8F, #A9B6FF); color: #10121f; }
     /* FEATURE: "Added" timestamp shown at the top of the homework edit modal —
        tells you exactly when the item was created (from its created_at
        column), e.g. "Friday 13th June 2026 12:08 pm". Hidden via JS when a
@@ -1056,7 +1161,10 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <h3 id="edit-modal-title">Edit Transaction</h3>
-      <button class="sheet-close" id="sheet-close-edit" aria-label="Close">×</button>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button type="button" class="hw-header-save-btn" id="e-top-save-btn">✓ Save</button>
+        <button class="sheet-close" id="sheet-close-edit" aria-label="Close">×</button>
+      </div>
     </div>
     <div class="form-group"><label>Type</label>
       <div class="type-toggle">
@@ -1083,12 +1191,13 @@
       </div>
     </div>
     <div class="form-actions">
-      <button class="btn-cancel" id="e-cancel-btn">Cancel</button>
       <button class="btn-save"   id="e-save-btn">Update</button>
+      <button class="btn-cancel" id="e-cancel-btn">Cancel</button>
     </div>
-    <div style="margin-top:12px;display:flex;justify-content:center;gap:20px">
-      <button id="e-duplicate-btn" style="background:none;border:none;color:var(--blue);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit">⊕ Duplicate</button>
-      <button id="e-delete-btn" style="background:none;border:none;color:var(--red);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit;display:inline-flex;align-items:center;gap:4px"><svg class="bin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 7.2 7.1 19.6 9 21.3 15 21.3 16.9 19.6 18.4 7.2"/><path d="M10 10.8V17.6M14 10.8V17.6"/><g class="bin-lid"><path d="M4.2 7.2H19.8"/><path d="M9.3 7.2 9.3 5.4 10.9 3.8 13.1 3.8 14.7 5.4 14.7 7.2"/></g></svg>Delete</button>
+    <div style="margin-top:12px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
+      <button id="e-pin-preset-btn" type="button" style="background:none;border:none;color:var(--amber);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit">⚡ Pin quick log</button>
+      <button id="e-duplicate-btn" type="button" style="background:none;border:none;color:var(--blue);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit">⊕ Duplicate</button>
+      <button id="e-delete-btn" type="button" style="background:none;border:none;color:var(--red);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit;display:inline-flex;align-items:center;gap:4px"><svg class="bin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 7.2 7.1 19.6 9 21.3 15 21.3 16.9 19.6 18.4 7.2"/><path d="M10 10.8V17.6M14 10.8V17.6"/><g class="bin-lid"><path d="M4.2 7.2H19.8"/><path d="M9.3 7.2 9.3 5.4 10.9 3.8 13.1 3.8 14.7 5.4 14.7 7.2"/></g></svg>Delete</button>
     </div>
   </div>
 </div>
@@ -1111,7 +1220,10 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <h3 id="hw-edit-modal-title">Edit Homework</h3>
-      <button class="sheet-close" id="sheet-close-hw-edit" aria-label="Close">×</button>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button type="button" class="hw-header-save-btn" id="hw-e-top-save-btn">✓ Save</button>
+        <button class="sheet-close" id="sheet-close-hw-edit" aria-label="Close">×</button>
+      </div>
     </div>
     <div class="hw-e-added" id="hw-e-added-at"></div>
     <div class="form-group"><label for="hw-e-title">Title</label><input type="text" id="hw-e-title" /></div>
@@ -1158,8 +1270,8 @@
       </div>
     </div>
     <div class="form-actions">
-      <button class="btn-cancel" id="hw-e-cancel-btn">Cancel</button>
       <button class="btn-save"   id="hw-e-save-btn">Update</button>
+      <button class="btn-cancel" id="hw-e-cancel-btn">Cancel</button>
     </div>
     <div style="margin-top:12px;display:flex;justify-content:center;gap:20px">
       <button id="hw-e-duplicate-btn" type="button" style="background:none;border:none;color:var(--blue);font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit">⊕ Duplicate</button>
@@ -1237,7 +1349,7 @@
       <div class="settings-row">
         <div class="settings-row-label">
           Settings backup
-          <small>Categories, homework, planning notes, templates</small>
+          <small>Categories, quick chips, homework, planning, templates</small>
         </div>
         <div class="settings-btn-row">
           <button class="csv-btn" id="export-settings-btn" aria-label="Export settings as JSON">⬆ Export</button>
@@ -1314,21 +1426,15 @@
 
   <!-- ── TRANSACTIONS PANEL ──────────────────────────── -->
   <div class="panel open" id="panel-txs" role="tabpanel" aria-labelledby="tab-txs">
-    <button class="add-btn" id="add-btn">
+    <button class="add-btn" id="add-btn" type="button" aria-expanded="false" aria-controls="form-card">
       <span id="add-icon">＋</span><span id="add-text">Add Transaction</span>
     </button>
 
-    <section class="momentum-card needs-checkin" id="momentum-card" aria-live="polite" aria-label="Recording momentum">
-      <div class="momentum-icon" id="momentum-icon" aria-hidden="true">✦</div>
-      <div>
-        <div class="momentum-title" id="momentum-title">A 10-second money check-in</div>
-        <div class="momentum-copy" id="momentum-copy">Log just one thing today—even a small snack counts.</div>
-      </div>
-      <button class="momentum-action" id="momentum-action" type="button">Check in</button>
-    </section>
-
     <div class="form-card" id="form-card">
-      <h3>New Transaction</h3>
+      <div class="hw-form-header">
+        <h3>New Transaction</h3>
+        <button type="button" class="hw-top-cancel-btn" id="tx-form-close-btn">✕ Cancel</button>
+      </div>
       <div class="form-group"><label>Type</label>
         <div class="type-toggle">
           <button class="type-btn"                id="btn-income"  data-ftype="income"  aria-pressed="false">↑ Income</button>
@@ -1378,14 +1484,37 @@
           </select>
         </div>
       </div>
+      <div class="recurring-row">
+        <input type="checkbox" id="f-quick-preset" />
+        <label for="f-quick-preset">⚡ Pin as 1-tap quick-log chip</label>
+      </div>
       <div class="offline-hint" id="form-offline-hint">
         📡 You're offline — this will be saved locally and synced automatically when you reconnect
       </div>
       <div class="form-actions">
-        <button class="btn-cancel" id="btn-cancel">Cancel</button>
-        <button class="btn-save"   id="save-btn">Save</button>
+        <button class="btn-cancel" id="btn-cancel" type="button" style="flex:1">✕ Cancel</button>
       </div>
     </div>
+
+    <div class="quick-log-section" id="quick-log-section">
+      <div class="quick-log-head">
+        <span class="quick-log-title">⚡ 1-tap quick log</span>
+        <div class="quick-log-actions">
+          <button type="button" class="quick-log-manage-btn" id="quick-log-restore-btn" style="display:none">Restore hidden</button>
+          <button type="button" class="quick-log-manage-btn" id="quick-log-manage-btn">Edit</button>
+        </div>
+      </div>
+      <div class="quick-log-row" id="quick-log-row"></div>
+    </div>
+
+    <section class="momentum-card needs-checkin" id="momentum-card" aria-live="polite" aria-label="Recording momentum">
+      <div class="momentum-icon" id="momentum-icon" aria-hidden="true">✦</div>
+      <div>
+        <div class="momentum-title" id="momentum-title">A 10-second money check-in</div>
+        <div class="momentum-copy" id="momentum-copy">Log just one thing today—even a small snack counts.</div>
+      </div>
+      <button class="momentum-action" id="momentum-action" type="button">Check in</button>
+    </section>
 
     <div class="search-wrap">
       <input type="text" id="search-input" placeholder="Search description or category…" autocomplete="off" />
@@ -1414,7 +1543,10 @@
     </button>
 
     <div class="form-card" id="hw-form-card">
-      <h3>New Homework</h3>
+      <div class="hw-form-header">
+        <h3>New Homework</h3>
+        <button type="button" class="hw-top-cancel-btn" id="hw-form-close-btn">✕ Cancel</button>
+      </div>
       <div class="form-group"><label for="hw-title">Title</label><input type="text" id="hw-title" placeholder="e.g. Math worksheet ch.4" /></div>
       <div class="form-group">
         <label for="hw-subject">Subject <span style="font-size:11px;color:#9ca3af;font-weight:400">(optional)</span></label>
@@ -1459,8 +1591,7 @@
       <div class="form-group"><label for="hw-notes">Notes <span style="font-size:11px;color:#9ca3af;font-weight:400">(optional)</span></label><textarea class="hw-notes-textarea" id="hw-notes" placeholder="Page numbers, links, submission instructions…"></textarea></div>
       <div class="form-group"><label for="hw-subtasks">Subtasks <span style="font-size:11px;color:#9ca3af;font-weight:400">(one per line, optional)</span></label><textarea class="homework-textarea" id="hw-subtasks" placeholder="Research sources&#10;Write first draft&#10;Submit"></textarea></div>
       <div class="form-actions">
-        <button class="btn-cancel" id="hw-cancel-btn" type="button">Cancel</button>
-        <button class="btn-save"   id="hw-add-btn"    type="button">Save</button>
+        <button class="btn-cancel" id="hw-cancel-btn" type="button" style="flex:1">✕ Cancel</button>
       </div>
     </div>
 
@@ -1508,6 +1639,8 @@
       </div>
       <button class="mnav-btn" id="plan-next-btn" aria-label="Next day">›</button>
     </div>
+
+    <div class="plan-agenda-card" id="plan-agenda-card"></div>
 
     <div class="plan-editor-card">
       <textarea id="plan-note-text" class="plan-note-text" placeholder="Write your plan for this day…" aria-label="Note for the selected date"></textarea>
@@ -1603,9 +1736,13 @@ let viewYear  = new Date().getFullYear();
 let viewMonth = new Date().getMonth();
 let isAllTime = false;
 
-let customCats   = [];
-let recTemplates = [];
-let planningNotes  = {};             // { 'YYYY-MM-DD': { text, updatedAt } }
+let customCats      = [];
+let recTemplates    = [];
+let quickPresets    = [];
+let hiddenQuickKeys = [];
+let quickManageMode = false;
+let _quickLogBusy   = false;
+let planningNotes   = {};             // { 'YYYY-MM-DD': { text, updatedAt } }
 let planningDate   = todayStr();     // currently selected date in the Planning tab
 let _planSaveTimer = null;           // pending debounced autosave, if any
 
@@ -1645,6 +1782,8 @@ let _undoPendingDelete = null;
 /* ─── localStorage KEYS ──────────────────────────────────── */
 const LS_CATS     = 'money_custom_cats';
 const LS_REC      = 'money_rec';
+const LS_QUICK_PRESETS = 'money_quick_presets';
+const LS_HIDDEN_QUICK  = 'money_hidden_quick';
 const LS_PENDING  = 'money_pending';
 const LS_PLANNING = 'money_planning_notes';
 const LS_HOMEWORK = 'money_homework';
@@ -2000,6 +2139,7 @@ window.addEventListener('DOMContentLoaded', () => {
   buildCategorySelects();
   updatePendingUI();
   updateOfflineBanner();
+  renderQuickLogBar();
   setupSwipeDelegation('tx-list', 'tx-wrapper', 'tx-card', 'tx-swipe-bg', txDeleteCallbacks);
   setupSwipeDelegation('hw-list', 'hw-wrapper', 'hw-card', 'hw-swipe-bg', hwDeleteCallbacks);
   document.getElementById('f-date').value = todayStr();
@@ -2045,7 +2185,13 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── Add form ─────────────────────────────────────────────
-  document.getElementById('add-btn').addEventListener('click', toggleForm);
+  // Top primary button opens the form when closed, and saves immediately when open
+  // so saving never requires collapsing the mobile keyboard.
+  document.getElementById('add-btn').addEventListener('click', () => {
+    if (document.getElementById('form-card').classList.contains('open')) saveTransaction();
+    else toggleForm();
+  });
+  document.getElementById('tx-form-close-btn').addEventListener('click', toggleForm);
   // Description keywords can select a sensible category, without replacing a
   // category that the person has deliberately picked themselves.
   wireDescriptionCategory('f-desc', 'f-category', () => currentType);
@@ -2062,7 +2208,6 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   });
   document.getElementById('btn-cancel').addEventListener('click', toggleForm);
-  document.getElementById('save-btn').addEventListener('click', saveTransaction);
   document.getElementById('momentum-action').addEventListener('click', startMoneyCheckIn);
 
   // FIX: data-ftype instead of onclick
@@ -2095,8 +2240,38 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('sheet-close-edit').addEventListener('click', closeEditModal);
   document.getElementById('e-cancel-btn').addEventListener('click', closeEditModal);
   document.getElementById('e-save-btn').addEventListener('click', saveEdit);
+  document.getElementById('e-top-save-btn').addEventListener('click', saveEdit);
   document.getElementById('e-delete-btn').addEventListener('click', deleteFromEditModal);
   document.getElementById('e-duplicate-btn').addEventListener('click', duplicateTransaction);
+  document.getElementById('e-pin-preset-btn').addEventListener('click', togglePinFromEditModal);
+  ['e-amount', 'e-desc', 'e-category'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', updateEditPinBtnLabel);
+    document.getElementById(id)?.addEventListener('change', updateEditPinBtnLabel);
+  });
+
+  // ── 1-Tap Quick-Log Bar ──────────────────────────────────
+  document.getElementById('quick-log-manage-btn').addEventListener('click', () => {
+    quickManageMode = !quickManageMode;
+    renderQuickLogBar();
+  });
+  document.getElementById('quick-log-restore-btn').addEventListener('click', () => {
+    hiddenQuickKeys = [];
+    saveSettings();
+    renderQuickLogBar();
+    showToast('✓ Restored auto-suggested quick chips');
+  });
+  document.getElementById('quick-log-row').addEventListener('click', e => {
+    const chip = e.target.closest('[data-qlog-idx]');
+    if (!chip) return;
+    const idx = Number(chip.dataset.qlogIdx);
+    const item = _visibleQuickLogItems[idx];
+    if (!item) return;
+    if (quickManageMode) {
+      removeOrHideQuickLogItem(item);
+    } else {
+      quickLogTransaction(item);
+    }
+  });
 
   // FIX: data-etype for edit type buttons
   document.querySelectorAll('[data-etype]').forEach(btn => {
@@ -2129,6 +2304,27 @@ window.addEventListener('DOMContentLoaded', () => {
     if (e.target.value) loadPlanningEditor(e.target.value);
   });
   document.getElementById('plan-del-btn').addEventListener('click', () => deletePlanningNote(planningDate));
+  document.getElementById('plan-agenda-card').addEventListener('click', e => {
+    const addHwBtn = e.target.closest('[data-plan-add-hw]');
+    if (addHwBtn) {
+      openAddHomeworkForDate(planningDate);
+      return;
+    }
+    const checkBtn = e.target.closest('[data-plan-hw-check]');
+    if (checkBtn) {
+      toggleHomeworkDone(checkBtn.dataset.planHwCheck);
+      return;
+    }
+    const hwRow = e.target.closest('[data-plan-hw-edit]');
+    if (hwRow) {
+      openHwEditModal(hwRow.dataset.planHwEdit);
+      return;
+    }
+    const recRow = e.target.closest('[data-plan-open-rec]');
+    if (recRow) {
+      openSettingsModal();
+    }
+  });
 
   const planTextEl = document.getElementById('plan-note-text');
   planTextEl.addEventListener('input', () => {
@@ -2278,9 +2474,14 @@ window.addEventListener('DOMContentLoaded', () => {
   refreshCustomSubjectOptions();
   renderHomework();
 
-  document.getElementById('hw-toggle-form-btn').addEventListener('click', toggleHwForm);
+  // Top primary button opens the form when closed, and saves immediately when open
+  // so you never have to collapse the mobile keyboard to reach Save at the bottom.
+  document.getElementById('hw-toggle-form-btn').addEventListener('click', () => {
+    if (document.getElementById('hw-form-card').classList.contains('open')) addHomework();
+    else toggleHwForm();
+  });
+  document.getElementById('hw-form-close-btn').addEventListener('click', toggleHwForm);
   document.getElementById('hw-cancel-btn').addEventListener('click', toggleHwForm);
-  document.getElementById('hw-add-btn').addEventListener('click', addHomework);
   document.getElementById('hw-clear-done-btn').addEventListener('click', clearCompletedHomework);
 
   let _hwSrchT;
@@ -2341,6 +2542,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('sheet-close-hw-edit').addEventListener('click', closeHwEditModal);
   document.getElementById('hw-e-cancel-btn').addEventListener('click', closeHwEditModal);
   document.getElementById('hw-e-save-btn').addEventListener('click', saveHwEdit);
+  document.getElementById('hw-e-top-save-btn').addEventListener('click', saveHwEdit);
   document.getElementById('hw-e-duplicate-btn').addEventListener('click', duplicateHomework);
   document.getElementById('hw-e-delete-btn').addEventListener('click', () => {
     const id = hwEditingId;
@@ -2463,11 +2665,14 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!e.key || e.key === LS_HOMEWORK || e.key === 'money_homework_meta') {
       syncLocalHomeworkFromStorage();
     }
-    if (!e.key || e.key === LS_PLANNING || e.key === LS_CATS || e.key === LS_REC) {
-      customCats    = readJSON(LS_CATS, [], 'array');
-      recTemplates  = readJSON(LS_REC, [], 'array');
-      planningNotes = readJSON(LS_PLANNING, {}, 'object');
+    if (!e.key || e.key === LS_PLANNING || e.key === LS_CATS || e.key === LS_REC || e.key === LS_QUICK_PRESETS || e.key === LS_HIDDEN_QUICK) {
+      customCats      = readJSON(LS_CATS, [], 'array');
+      recTemplates    = readJSON(LS_REC, [], 'array');
+      quickPresets    = readJSON(LS_QUICK_PRESETS, [], 'array');
+      hiddenQuickKeys = readJSON(LS_HIDDEN_QUICK, [], 'array');
+      planningNotes   = readJSON(LS_PLANNING, {}, 'object');
       buildCategorySelects();
+      renderQuickLogBar();
       if (document.getElementById('panel-planning')?.classList.contains('open')) renderPlanning();
     }
     if (e.key === 'money_theme' && THEMES.includes(e.newValue)) {
@@ -2525,17 +2730,21 @@ window.addEventListener('DOMContentLoaded', () => {
 
 /* ─── LOCAL SETTINGS ──────────────────────────────────────── */
 function loadSettings() {
-  customCats    = readJSON(LS_CATS, [], 'array');
-  recTemplates  = readJSON(LS_REC, [], 'array');
-  planningNotes = readJSON(LS_PLANNING, {}, 'object');
+  customCats      = readJSON(LS_CATS, [], 'array');
+  recTemplates    = readJSON(LS_REC, [], 'array');
+  quickPresets    = readJSON(LS_QUICK_PRESETS, [], 'array');
+  hiddenQuickKeys = readJSON(LS_HIDDEN_QUICK, [], 'array');
+  planningNotes   = readJSON(LS_PLANNING, {}, 'object');
   const savedSort = localStorage.getItem(LS_HW_SORT);
   if (['due', 'priority', 'subject', 'newest'].includes(savedSort)) hwSort = savedSort;
   loadLocalHomework();
 }
 function saveSettings() {
-  writeStorage(LS_CATS,     JSON.stringify(customCats));
-  writeStorage(LS_REC,      JSON.stringify(recTemplates));
-  writeStorage(LS_PLANNING, JSON.stringify(planningNotes));
+  writeStorage(LS_CATS,          JSON.stringify(customCats));
+  writeStorage(LS_REC,           JSON.stringify(recTemplates));
+  writeStorage(LS_QUICK_PRESETS, JSON.stringify(quickPresets));
+  writeStorage(LS_HIDDEN_QUICK,  JSON.stringify(hiddenQuickKeys));
+  writeStorage(LS_PLANNING,      JSON.stringify(planningNotes));
 }
 
 /* ─── THEMES — light, dark, Clove (ethereal) and Hush (telekinetic) ─ */
@@ -2892,6 +3101,118 @@ function flushPlanningSave() {
   }
 }
 
+function isRecurringDueOnDate(tpl, dateStr) {
+  if (!tpl || tpl.paused || !isValidISODate(tpl.lastCreated) || !isValidISODate(dateStr)) return null;
+  const loggedTx = _mergedTxs.find(tx =>
+    tx.date === dateStr &&
+    tx.type === tpl.type &&
+    String(tx.description || '') === String(tpl.description || '') &&
+    Math.abs((Number(tx.amount) || 0) - (Number(tpl.amount) || 0)) < 0.005
+  );
+  if (loggedTx) return { tpl, logged: true };
+
+  const diff = diffDaysISO(dateStr, tpl.lastCreated);
+  if (diff < 0) return null;
+  if (tpl.frequency === 'daily') return { tpl, logged: false };
+  if (tpl.frequency === 'weekly' && diff % 7 === 0) return { tpl, logged: false };
+  if (tpl.frequency === 'monthly') {
+    const [ly, lm, ld] = tpl.lastCreated.split('-').map(Number);
+    const [ty, tm, td] = dateStr.split('-').map(Number);
+    const mDiff = (ty * 12 + tm) - (ly * 12 + lm);
+    if (mDiff >= 0) {
+      const dim = new Date(ty, tm, 0).getDate();
+      if (td === Math.min(ld, dim)) return { tpl, logged: false };
+    }
+  }
+  return null;
+}
+
+function getRecurringForDate(dateStr, { excludeDaily = false } = {}) {
+  return recTemplates
+    .filter(tpl => !tpl.paused && (!excludeDaily || tpl.frequency !== 'daily'))
+    .map(tpl => isRecurringDueOnDate(tpl, dateStr))
+    .filter(Boolean);
+}
+
+function openAddHomeworkForDate(dateStr) {
+  switchTab('homework');
+  const card = document.getElementById('hw-form-card');
+  if (card && !card.classList.contains('open')) toggleHwForm();
+  const dueInput = document.getElementById('hw-due');
+  if (dueInput) {
+    dueInput.value = isValidISODate(dateStr) ? dateStr : '';
+    syncDueChipHighlight('due-chip-row', 'hw-due');
+  }
+  document.getElementById('hw-title')?.focus();
+}
+
+function renderPlanningAgenda(dateStr = planningDate) {
+  const wrap = document.getElementById('plan-agenda-card');
+  if (!wrap) return;
+  const today = todayStr();
+  const isToday = dateStr === today;
+
+  // Homework due on the selected day (plus overdue active items when viewing Today)
+  const overdueHw = isToday
+    ? sortHomeworkItems(homework.filter(h => !h.done && !!h.due_date && h.due_date < today))
+    : [];
+  const dayHw = sortHomeworkItems(homework.filter(h => h.due_date === dateStr));
+  const recItems = getRecurringForDate(dateStr);
+
+  const totalItems = overdueHw.length + dayHw.length + recItems.length;
+  if (!totalItems) {
+    wrap.innerHTML =
+      `<div class="plan-agenda-head">` +
+        `<span class="plan-agenda-title">No homework or recurring bills on this day</span>` +
+        `<button type="button" class="plan-agenda-add-btn" data-plan-add-hw="1">＋ Add homework</button>` +
+      `</div>`;
+    return;
+  }
+
+  const hwRowsHtml = [...overdueHw.map(h => ({ h, isCarryOverdue: true })), ...dayHw.map(h => ({ h, isCarryOverdue: false }))].map(({ h, isCarryOverdue }) => {
+    const shownTitle = displayHomeworkTitle(h);
+    const priority   = priorityLabel(h);
+    const isPastUnread = !h.done && !!h.due_date && h.due_date < today;
+    const subtasks = Array.isArray(h.subtasks) ? h.subtasks : [];
+    const doneSub  = subtasks.filter(s => s.done).length;
+    return `<div class="plan-agenda-row clickable${h.done ? ' is-done' : ''}${isPastUnread ? ' is-overdue' : ''}" data-plan-hw-edit="${esc(h.id)}">` +
+      `<button class="hw-check" type="button" data-plan-hw-check="${esc(h.id)}" aria-label="${h.done ? 'Mark incomplete' : 'Mark complete'}">${h.done ? '✓' : ''}</button>` +
+      `<div class="plan-agenda-row-body">` +
+        `<div class="plan-agenda-row-title">📚 ${esc(shownTitle)}</div>` +
+        `<div class="plan-agenda-row-meta">` +
+          (h.subject ? `<span class="hw-subject-tag">${esc(h.subject)}</span>` : '') +
+          (isCarryOverdue ? `<span class="hw-due-text hw-overdue">Overdue · ${esc(formatShortHwDate(h.due_date))}</span>` : (isPastUnread ? `<span class="hw-due-text hw-overdue">Overdue</span>` : '')) +
+          `<span class="hw-priority ${priority}">${esc(priority)}</span>` +
+          (subtasks.length ? `<span>· ${doneSub}/${subtasks.length} subtasks</span>` : '') +
+        `</div>` +
+      `</div>` +
+    `</div>`;
+  }).join('');
+
+  const recRowsHtml = recItems.map(({ tpl, logged }) => {
+    const label = tpl.description || tpl.category || 'Recurring transaction';
+    const sign  = tpl.type === 'income' ? '+' : '-';
+    return `<div class="plan-agenda-row clickable" data-plan-open-rec="1" title="Tap to manage recurring templates in Settings">` +
+      `<div class="plan-rec-icon" aria-hidden="true">↻</div>` +
+      `<div class="plan-agenda-row-body">` +
+        `<div class="plan-agenda-row-title">${esc(label)}</div>` +
+        `<div class="plan-agenda-row-meta">` +
+          `<span>Every ${esc(tpl.frequency)}</span>` +
+          `<span class="plan-status-pill ${logged ? 'logged' : 'scheduled'}">${logged ? '✓ Logged' : 'Scheduled'}</span>` +
+        `</div>` +
+      `</div>` +
+      `<div class="plan-rec-amt ${tpl.type === 'income' ? 'income' : 'expense'}">${sign}${fmt(tpl.amount)}</div>` +
+    `</div>`;
+  }).join('');
+
+  wrap.innerHTML =
+    `<div class="plan-agenda-head has-items">` +
+      `<span class="plan-agenda-title">Agenda for this day (${totalItems})</span>` +
+      `<button type="button" class="plan-agenda-add-btn" data-plan-add-hw="1">＋ Add homework</button>` +
+    `</div>` +
+    `<div class="plan-agenda-list">${hwRowsHtml}${recRowsHtml}</div>`;
+}
+
 function loadPlanningEditor(dateStr) {
   const textEl = document.getElementById('plan-note-text');
   // FIX: renderPlanning() can be re-triggered for the *same* date by an
@@ -2900,7 +3221,11 @@ function loadPlanningEditor(dateStr) {
   // yank the cursor away from wherever the user is actively typing. Only
   // reload when we're genuinely changing dates, or when the field isn't the
   // one currently focused.
-  if (dateStr === planningDate && document.activeElement === textEl) return;
+  if (dateStr === planningDate && document.activeElement === textEl) {
+    renderPlanningAgenda(planningDate);
+    renderPlanningList();
+    return;
+  }
   flushPlanningSave();
   planningDate = dateStr;
   document.getElementById('plan-date-input').value = dateStr;
@@ -2910,6 +3235,7 @@ function loadPlanningEditor(dateStr) {
   textEl.value = note ? note.text : '';
   autoGrowTextarea(textEl);
   updatePlanEditorStatus();
+  renderPlanningAgenda(dateStr);
   renderPlanningList(); // refresh so the newly-selected day highlights below
 }
 
@@ -2949,25 +3275,73 @@ function deletePlanningNote(dateStr) {
 function renderPlanningList() {
   const container = document.getElementById('plan-list');
   if (!container) return;
-  const dates = Object.keys(planningNotes).sort().reverse(); // most recent/future date first
-  if (!dates.length) {
-    container.innerHTML = '<div class="empty-state"><div class="icon">🗓️</div><p>No plans yet.<br>Write a note above to start planning your days!</p></div>';
+  const today = todayStr();
+  const dateSet = new Set(Object.keys(planningNotes));
+
+  // Include any date with active homework due
+  homework.forEach(h => {
+    if (!h.done && h.due_date && isValidISODate(h.due_date)) dateSet.add(h.due_date);
+  });
+
+  // Include upcoming weekly/monthly recurring bill dates over the next 30 days
+  // (daily templates are intentionally excluded here so they don't flood 30 rows,
+  // while still appearing inside the selected day's agenda card above).
+  if (recTemplates.some(tpl => !tpl.paused && tpl.frequency !== 'daily')) {
+    for (let offset = 0; offset <= 30; offset++) {
+      const candidate = shiftDateStr(today, offset);
+      if (getRecurringForDate(candidate, { excludeDaily: true }).length > 0) {
+        dateSet.add(candidate);
+      }
+    }
+  }
+
+  const allDates = Array.from(dateSet);
+  if (!allDates.length) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">🗓️</div><p>No plans, due homework or upcoming bills yet.<br>Write a note above or add a due date to homework!</p></div>';
     return;
   }
-  // FIX: use data-date attributes — event delegation handles clicks
-  const _yesterday = shiftDateStr(todayStr(), -1);
+
+  // Upcoming & today first (soonest at the top), then past dates (most recent first)
+  const upcomingDates = allDates.filter(d => d >= today).sort();
+  const pastDates     = allDates.filter(d => d <  today).sort().reverse();
+  const dates         = [...upcomingDates, ...pastDates];
+
+  const _yesterday = shiftDateStr(today, -1);
+  const _tomorrow  = shiftDateStr(today,  1);
   container.innerHTML = dates.map(d => {
-    const note    = planningNotes[d];
-    const preview = esc(note.text.split('\n').find(line => line.trim() !== '') || '');
-    const suffix  = d === todayStr()  ? ' <span style="color:var(--green)">· Today</span>'
-                  : d === _yesterday  ? ' <span style="color:var(--muted)">· Yesterday</span>'
-                  : '';
+    const note      = planningNotes[d];
+    const preview   = note ? esc(note.text.split('\n').find(line => line.trim() !== '') || '') : '';
+    const activeHw  = homework.filter(h => !h.done && h.due_date === d);
+    const doneHw    = homework.filter(h =>  h.done && h.due_date === d);
+    const recList   = getRecurringForDate(d, { excludeDaily: true });
+    const isOverdueDay = d < today && activeHw.length > 0;
+
+    const suffix = d === today      ? ' <span style="color:var(--green)">· Today</span>'
+                 : d === _tomorrow  ? ' <span style="color:var(--blue)">· Tomorrow</span>'
+                 : d === _yesterday ? ' <span style="color:var(--muted)">· Yesterday</span>'
+                 : '';
+
+    const badges = [];
+    if (activeHw.length > 0) {
+      badges.push(`<span class="plan-mini-badge ${isOverdueDay ? 'hw-overdue' : 'hw'}">📚 ${activeHw.length} ${isOverdueDay ? 'overdue' : 'due'}</span>`);
+    } else if (doneHw.length > 0) {
+      badges.push(`<span class="plan-mini-badge">✓ ${doneHw.length} completed</span>`);
+    }
+    if (recList.length > 0) {
+      const firstRec = recList[0].tpl;
+      const recSummary = recList.length === 1
+        ? `↻ ${esc(firstRec.description || firstRec.category || 'Bill')} · ${fmt(firstRec.amount)}`
+        : `↻ ${recList.length} recurring`;
+      badges.push(`<span class="plan-mini-badge rec">${recSummary}</span>`);
+    }
+
     return `<div class="plan-item${d === planningDate ? ' plan-item-active' : ''}" data-date="${d}">
       <div class="plan-item-body">
         <div class="plan-item-date">${esc(formatPlanDateLabel(d))}${suffix}</div>
-        <div class="plan-item-preview">${preview}</div>
+        ${badges.length ? `<div class="plan-item-badges">${badges.join('')}</div>` : ''}
+        ${preview ? `<div class="plan-item-preview">${preview}</div>` : ''}
       </div>
-      <button class="plan-item-del" data-date="${d}" aria-label="Delete note for ${esc(formatDate(d))}">×</button>
+      ${note ? `<button class="plan-item-del" data-date="${d}" aria-label="Delete note for ${esc(formatDate(d))}">×</button>` : ''}
     </div>`;
   }).join('');
 }
@@ -3068,6 +3442,292 @@ async function duplicateTransaction() {
   }
 }
 
+/* ─── 1-TAP QUICK-LOG CHIPS ──────────────────────────── */
+let _visibleQuickLogItems = [];
+
+function quickPresetExactSig(item) {
+  return [
+    item.type || 'expense',
+    String(item.category || '').trim().toLowerCase(),
+    String(item.description || '').trim().toLowerCase(),
+    (Number(item.amount) || 0).toFixed(2)
+  ].join('|');
+}
+
+function quickGroupKey(item) {
+  return [
+    item.type || 'expense',
+    String(item.category || '').trim().toLowerCase(),
+    String(item.description || '').trim().toLowerCase()
+  ].join('|');
+}
+
+function getQuickLogItems() {
+  const hiddenSet = new Set(hiddenQuickKeys.map(String));
+  const pinned = quickPresets
+    .filter(p => p && Number.isFinite(+p.amount) && +p.amount > 0 && (p.description || p.category))
+    .map(p => ({
+      type: p.type === 'income' ? 'income' : 'expense',
+      category: p.category || null,
+      description: String(p.description || '').trim(),
+      amount: +p.amount,
+      pinned: true,
+      presetId: p.id,
+      groupKey: quickGroupKey(p),
+      exactSig: quickPresetExactSig(p)
+    }));
+
+  const pinnedExact = new Set(pinned.map(p => p.exactSig));
+  const pinnedGroups = new Set(pinned.map(p => p.groupKey));
+
+  // Auto-discover frequent expenses from transaction history
+  const groups = new Map();
+  _mergedTxs.forEach(tx => {
+    if (!tx || tx.type !== 'expense') return;
+    const amt = Number(tx.amount);
+    if (!Number.isFinite(amt) || amt <= 0) return;
+    const desc = String(tx.description || '').trim();
+    const cat  = tx.category ? String(tx.category).trim() : '';
+    if (!desc && !cat) return;
+    const gKey = quickGroupKey({ type: 'expense', category: cat, description: desc });
+    if (hiddenSet.has(gKey) || pinnedGroups.has(gKey)) return;
+
+    let g = groups.get(gKey);
+    if (!g) {
+      g = { count: 0, latestDate: tx.date || '', desc, cat: cat || null, amtCounts: new Map(), latestAmt: amt };
+      groups.set(gKey, g);
+    }
+    g.count++;
+    if ((tx.date || '') > g.latestDate) {
+      g.latestDate = tx.date || '';
+      g.desc = desc;
+      g.cat  = cat || null;
+      g.latestAmt = amt;
+    }
+    const amtKey = amt.toFixed(2);
+    g.amtCounts.set(amtKey, (g.amtCounts.get(amtKey) || 0) + 1);
+  });
+
+  const ranked = Array.from(groups.entries()).map(([gKey, g]) => {
+    // Pick most common amount for this item (ties go to most recent)
+    let bestAmt = g.latestAmt, bestCnt = 0;
+    for (const [amtStr, cnt] of g.amtCounts.entries()) {
+      if (cnt > bestCnt) { bestCnt = cnt; bestAmt = parseFloat(amtStr); }
+    }
+    const item = {
+      type: 'expense',
+      category: g.cat,
+      description: g.desc,
+      amount: bestAmt,
+      pinned: false,
+      count: g.count,
+      latestDate: g.latestDate,
+      groupKey: gKey
+    };
+    item.exactSig = quickPresetExactSig(item);
+    return item;
+  }).filter(item => !pinnedExact.has(item.exactSig));
+
+  // Sort by frequency first (repeats bubble up), then recency
+  ranked.sort((a, b) => (b.count - a.count) || b.latestDate.localeCompare(a.latestDate));
+  const repeats = ranked.filter(x => x.count >= 2);
+  const autoItems = repeats.length >= 2 ? repeats.slice(0, 6) : ranked.slice(0, 5);
+
+  return [...pinned, ...autoItems].slice(0, 8);
+}
+
+function renderQuickLogBar() {
+  const section    = document.getElementById('quick-log-section');
+  const row        = document.getElementById('quick-log-row');
+  const manageBtn  = document.getElementById('quick-log-manage-btn');
+  const restoreBtn = document.getElementById('quick-log-restore-btn');
+  if (!section || !row) return;
+
+  const formOpen = document.getElementById('form-card')?.classList.contains('open');
+  _visibleQuickLogItems = getQuickLogItems();
+
+  if (formOpen || (!_visibleQuickLogItems.length && !hiddenQuickKeys.length)) {
+    if (!_visibleQuickLogItems.length) quickManageMode = false;
+    section.classList.remove('show');
+    return;
+  }
+  section.classList.add('show');
+
+  if (manageBtn) {
+    manageBtn.style.display = _visibleQuickLogItems.length ? 'inline-block' : 'none';
+    manageBtn.textContent = quickManageMode ? 'Done' : 'Edit';
+    manageBtn.classList.toggle('active', quickManageMode);
+  }
+  if (restoreBtn) {
+    restoreBtn.style.display = (quickManageMode && hiddenQuickKeys.length > 0) ? 'inline-block' : 'none';
+  }
+
+  if (!_visibleQuickLogItems.length) {
+    row.innerHTML = `<span style="font-size:12px;color:var(--muted)">All auto-suggested chips hidden. Tap "Restore hidden" above to bring them back.</span>`;
+    return;
+  }
+
+  row.innerHTML = _visibleQuickLogItems.map((item, idx) => {
+    const label = item.description || item.category || (item.type === 'income' ? 'Income' : 'Expense');
+    const sign  = item.type === 'income' ? '+' : '-';
+    return `<button type="button" class="quick-log-chip${item.pinned ? ' pinned' : ''}${item.type === 'income' ? ' income' : ''}" data-qlog-idx="${idx}" title="${quickManageMode ? 'Tap to remove from quick log' : `Tap to log ${label} (${fmt(item.amount)}) for today`}">` +
+      (item.pinned ? '<span class="ql-pin" aria-hidden="true">📌</span>' : '') +
+      `<span>${esc(label)}</span>` +
+      `<span class="ql-amt">${sign}${fmt(item.amount)}</span>` +
+      (quickManageMode ? '<span class="ql-rm" aria-hidden="true">✕</span>' : '') +
+    `</button>`;
+  }).join('');
+}
+
+function removeOrHideQuickLogItem(item) {
+  if (item.pinned) {
+    quickPresets = quickPresets.filter(p => p.id !== item.presetId && quickPresetExactSig(p) !== item.exactSig);
+    saveSettings();
+    renderQuickLogBar();
+    showToast('Removed pinned quick chip');
+  } else {
+    if (!hiddenQuickKeys.includes(item.groupKey)) hiddenQuickKeys.push(item.groupKey);
+    saveSettings();
+    renderQuickLogBar();
+    showToast('Hidden from quick log');
+  }
+}
+
+function showQuickLogUndoToast(labelText, onUndo) {
+  const toast = document.getElementById('toast');
+  toast.textContent = '';
+  const msgSpan = document.createElement('span');
+  msgSpan.textContent = labelText;
+  const undoBtn = document.createElement('button');
+  undoBtn.type = 'button';
+  undoBtn.textContent = 'Undo';
+  undoBtn.style.cssText = 'background:rgba(255,255,255,.2);border:none;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:12px;color:white;margin-left:10px;font-family:inherit;';
+  undoBtn.addEventListener('click', () => {
+    clearTimeout(toastTimer);
+    toast.classList.remove('show');
+    onUndo();
+  });
+  toast.appendChild(msgSpan);
+  toast.appendChild(undoBtn);
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+}
+
+async function quickLogTransaction(item) {
+  if (_quickLogBusy) return;
+  _quickLogBusy = true;
+  const payload = {
+    description: item.description || '',
+    amount: Number(item.amount),
+    type: item.type === 'income' ? 'income' : 'expense',
+    category: item.category || null,
+    date: todayStr()
+  };
+  const label = payload.description || payload.category || (payload.type === 'income' ? 'Income' : 'Expense');
+
+  try {
+    if (!db || !navigator.onLine) {
+      const tempId = 'pending_qlog_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      enqueue({ ...payload, tempId, isPending: true, createdLocal: new Date().toISOString() });
+      updatePendingUI();
+      renderAll();
+      showQuickLogUndoToast(`⚡ Logged "${label}" · ${fmt(payload.amount)}`, () => {
+        dequeue(tempId);
+        updatePendingUI();
+        renderAll();
+        showToast('↩ Quick log undone');
+      });
+      return;
+    }
+
+    const { data, error } = await db.from('transactions').insert([payload]).select();
+    if (error) throw error;
+    const inserted = data[0];
+    allTxs.unshift(inserted);
+    sortTransactions(allTxs);
+    renderAll();
+    showQuickLogUndoToast(`⚡ Logged "${label}" · ${fmt(payload.amount)}`, async () => {
+      allTxs = allTxs.filter(t => t.id !== inserted.id);
+      renderAll();
+      try { await db.from('transactions').delete().eq('id', inserted.id); } catch {}
+      showToast('↩ Quick log undone');
+    });
+  } catch (err) {
+    const msg = err?.message || '';
+    if (!db || !navigator.onLine || /fetch|network|offline|timeout/i.test(msg)) {
+      const tempId = 'pending_qlog_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      enqueue({ ...payload, tempId, isPending: true, createdLocal: new Date().toISOString() });
+      updatePendingUI();
+      renderAll();
+      showQuickLogUndoToast(`💾 Logged offline "${label}" · ${fmt(payload.amount)}`, () => {
+        dequeue(tempId);
+        updatePendingUI();
+        renderAll();
+        showToast('↩ Quick log undone');
+      });
+    } else {
+      showToast('Error: ' + (msg || 'Unknown'));
+    }
+  } finally {
+    _quickLogBusy = false;
+  }
+}
+
+function addQuickPresetIfNew(preset) {
+  if (!preset || !Number.isFinite(+preset.amount) || +preset.amount <= 0) return false;
+  const desc = String(preset.description || '').trim();
+  const cat  = preset.category ? String(preset.category).trim() : null;
+  if (!desc && !cat) return false;
+  const sig = quickPresetExactSig({ type: preset.type, category: cat, description: desc, amount: +preset.amount });
+  if (quickPresets.some(p => quickPresetExactSig(p) === sig)) return false;
+  quickPresets.unshift({
+    id: 'qp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    type: preset.type === 'income' ? 'income' : 'expense',
+    category: cat,
+    description: desc,
+    amount: +preset.amount
+  });
+  saveSettings();
+  return true;
+}
+
+function currentEditModalPresetShape() {
+  const amount = parseFloat(document.getElementById('e-amount')?.value);
+  const description = (document.getElementById('e-desc')?.value || '').trim();
+  const category = document.getElementById('e-category')?.value || null;
+  return { type: editType, category, description, amount };
+}
+
+function updateEditPinBtnLabel() {
+  const btn = document.getElementById('e-pin-preset-btn');
+  if (!btn) return;
+  const shape = currentEditModalPresetShape();
+  const sig = quickPresetExactSig(shape);
+  const isPinned = Number.isFinite(shape.amount) && shape.amount > 0 && quickPresets.some(p => quickPresetExactSig(p) === sig);
+  btn.textContent = isPinned ? '★ Unpin quick log' : '⚡ Pin quick log';
+}
+
+function togglePinFromEditModal() {
+  const shape = currentEditModalPresetShape();
+  if (!Number.isFinite(shape.amount) || shape.amount <= 0) { showToast('Enter a valid amount first'); return; }
+  if (!shape.description && !shape.category) { showToast('Add a description or category to pin'); return; }
+  const sig = quickPresetExactSig(shape);
+  const existingIdx = quickPresets.findIndex(p => quickPresetExactSig(p) === sig);
+  if (existingIdx !== -1) {
+    quickPresets.splice(existingIdx, 1);
+    saveSettings();
+    updateEditPinBtnLabel();
+    renderQuickLogBar();
+    showToast('Removed from 1-tap quick log');
+  } else {
+    addQuickPresetIfNew(shape);
+    updateEditPinBtnLabel();
+    renderQuickLogBar();
+    showToast('⚡ Pinned to 1-tap quick log');
+  }
+}
+
 /* ─── RENDER ──────────────────────────────────────────────── */
 let _renderTimer;
 function renderAll() {
@@ -3076,6 +3736,7 @@ function renderAll() {
     _mergedTxs = sortTransactions([...pendingAsTxs(), ...allTxs]); // compute & sort once per batch
     updateSummary();
     updateMomentum();
+    renderQuickLogBar();
     renderList();
     const _activeTab = document.querySelector('.tab-btn.active')?.id?.replace('tab-','');
     if (_activeTab === 'homework') renderHomework();
@@ -3524,11 +4185,14 @@ function switchTab(tab) {
 /* ─── FORM ────────────────────────────────────────────────── */
 function toggleForm() {
   const card = document.getElementById('form-card');
+  const btn  = document.getElementById('add-btn');
   const open = card.classList.contains('open');
-  card.classList.toggle('open');
-  document.getElementById('add-icon').textContent = open ? '＋' : '✕';
-  document.getElementById('add-text').textContent = open ? 'Add Transaction' : 'Cancel';
+  card.classList.toggle('open', !open);
+  btn.setAttribute('aria-expanded', String(!open));
+  document.getElementById('add-icon').textContent = open ? '＋' : '✓';
+  document.getElementById('add-text').textContent = open ? 'Add Transaction' : 'Save Transaction';
   if (!open) { setType(currentType); document.getElementById('f-amount').focus(); } else clearForm();
+  renderQuickLogBar();
 }
 function setType(type) {
   currentType = type;
@@ -3549,6 +4213,7 @@ function clearForm() {
   delete document.getElementById('f-category').dataset.autoCategory;
   document.getElementById('f-date').value = todayStr();
   document.getElementById('f-recurring').checked = false;
+  document.getElementById('f-quick-preset').checked = false;
   document.getElementById('freq-wrap').classList.remove('show');
   pendingPhotoBlob = null;
   _revokeBlobPreview(document.getElementById('f-photo-preview'));
@@ -3620,8 +4285,9 @@ async function saveTransaction() {
   if (!isValidISODate(date)) { showToast('Select a valid date'); document.getElementById('f-date').focus(); return; }
 
   isSaving = true;
-  const btn = document.getElementById('save-btn');
-  btn.disabled = true; btn.textContent = 'Saving…';
+  const addBtn  = document.getElementById('add-btn');
+  const addText = document.getElementById('add-text');
+  addBtn.disabled = true; addText.textContent = 'Saving…';
   let payload = null;
 
   try {
@@ -3634,6 +4300,14 @@ async function saveTransaction() {
     if (isRec) {
       recTemplates.push({ id: Date.now().toString(), description: desc, amount, type: currentType, category: cat||null, frequency: freq, lastCreated: date });
       saveSettings();
+    }
+    if (document.getElementById('f-quick-preset').checked) {
+      if (!desc && !cat) {
+        // Ensure a pinned chip always has a readable label
+        addQuickPresetIfNew({ description: currentType === 'income' ? 'Income' : 'Expense', amount, type: currentType, category: null });
+      } else {
+        addQuickPresetIfNew({ description: desc, amount, type: currentType, category: cat || null });
+      }
     }
 
     // FIX: !db (setup not completed / CDN blocked) also queues. Previously
@@ -3649,10 +4323,10 @@ async function saveTransaction() {
 
     // Upload receipt photo (if attached) before inserting — never blocks the save itself
     if (pendingPhotoBlob) {
-      btn.textContent = 'Uploading photo…';
+      addText.textContent = 'Uploading photo…';
       try { payload.photo_url = await uploadPhoto(pendingPhotoBlob, 'receipts'); }
       catch { showToast('Photo upload failed — saving without it'); }
-      btn.textContent = 'Saving…';
+      addText.textContent = 'Saving…';
     }
 
     const { data, error } = await db.from('transactions').insert([payload]).select();
@@ -3671,7 +4345,11 @@ async function saveTransaction() {
       showToast('Error: ' + (msg || 'Unknown'));
     }
   } finally {
-    isSaving = false; btn.disabled = false; btn.textContent = 'Save';
+    isSaving = false;
+    addBtn.disabled = false;
+    const stillOpen = document.getElementById('form-card').classList.contains('open');
+    document.getElementById('add-icon').textContent = stillOpen ? '✓' : '＋';
+    addText.textContent = stillOpen ? 'Save Transaction' : 'Add Transaction';
   }
 }
 
@@ -3716,6 +4394,7 @@ function openEditModal(id) {
     document.getElementById('e-photo-pick-row').style.display = 'flex';
   }
   document.getElementById('edit-backdrop').classList.add('open');
+  updateEditPinBtnLabel();
   document.body.style.overflow = 'hidden';
   setTimeout(() => document.getElementById('e-amount').focus(), 80);
 }
@@ -3733,6 +4412,7 @@ function setEditType(type) {
   document.getElementById('e-btn-income').setAttribute('aria-pressed',  type==='income'  ? 'true' : 'false');
   document.getElementById('e-btn-expense').setAttribute('aria-pressed', type==='expense' ? 'true' : 'false');
   buildCategorySelect('e-category', type);
+  updateEditPinBtnLabel();
 }
 async function saveEdit() {
   if (!editingId) return;
@@ -3740,16 +4420,20 @@ async function saveEdit() {
   const amount = parseFloat(document.getElementById('e-amount').value);
   if (!Number.isFinite(amount) || amount <= 0) { showToast('Enter a valid amount'); return; }
   if (!isValidISODate(document.getElementById('e-date').value)) { showToast('Select a valid date'); return; }
-  const btn = document.getElementById('e-save-btn');
+  const btn    = document.getElementById('e-save-btn');
+  const topBtn = document.getElementById('e-top-save-btn');
   btn.disabled = true; btn.textContent = 'Updating…';
+  if (topBtn) { topBtn.disabled = true; topBtn.textContent = 'Saving…'; }
   try {
     const updates = { type: editType, amount, description: document.getElementById('e-desc').value.trim(), category: document.getElementById('e-category').value || null, date: document.getElementById('e-date').value };
     // FIX: apply photo changes — new photo uploaded, or explicit removal
     if (editPhotoBlob) {
       btn.textContent = 'Uploading photo…';
+      if (topBtn) topBtn.textContent = 'Uploading…';
       try { updates.photo_url = await uploadPhoto(editPhotoBlob, 'receipts'); }
       catch (e) { showToast('Photo upload failed — other changes still saved'); }
       btn.textContent = 'Updating…';
+      if (topBtn) topBtn.textContent = 'Saving…';
     } else if (editPhotoRemoved) {
       updates.photo_url = null;
     }
@@ -3760,7 +4444,10 @@ async function saveEdit() {
     sortTransactions(allTxs);
     renderAll(); closeEditModal(); showToast('✓ Transaction updated');
   } catch (e) { showToast('Error: ' + (e?.message || 'Unknown')); }
-  finally { btn.disabled = false; btn.textContent = 'Update'; }
+  finally {
+    btn.disabled = false; btn.textContent = 'Update';
+    if (topBtn) { topBtn.disabled = false; topBtn.textContent = '✓ Save'; }
+  }
 }
 async function deleteFromEditModal() {
   if (!editingId) return;
@@ -4115,8 +4802,8 @@ function toggleHwForm() {
   const open = card.classList.contains('open');
   card.classList.toggle('open', !open);
   btn.setAttribute('aria-expanded', String(!open));
-  document.getElementById('hw-add-icon').textContent = open ? '＋' : '✕';
-  document.getElementById('hw-add-text').textContent = open ? 'Add Homework' : 'Cancel';
+  document.getElementById('hw-add-icon').textContent = open ? '＋' : '✓';
+  document.getElementById('hw-add-text').textContent = open ? 'Add Homework' : 'Save Homework';
   if (!open) {
     refreshCustomSubjectOptions();
     document.getElementById('hw-title').focus();
@@ -4306,6 +4993,10 @@ function renderHomework() {
   updateHomeworkBadge();
   renderHomeworkSummary();
   updateHwFilterCountsAndActions();
+  if (document.getElementById('panel-planning')?.classList.contains('open')) {
+    renderPlanningAgenda(planningDate);
+    renderPlanningList();
+  }
   const list = document.getElementById('hw-list');
   if (!list) return;
   const today = todayStr();
@@ -4779,6 +5470,7 @@ function togglePauseTemplate(i) {
   recTemplates[i].paused = !recTemplates[i].paused;
   saveSettings();
   renderRecurringList();
+  if (document.getElementById('panel-planning')?.classList.contains('open')) renderPlanning();
   showToast(recTemplates[i].paused ? '⏸ Template paused' : '▶ Template resumed');
 }
 function removeRecTemplate(i) {
@@ -4786,6 +5478,7 @@ function removeRecTemplate(i) {
   saveSettings();
   renderRecurringList();
   renderList();
+  if (document.getElementById('panel-planning')?.classList.contains('open')) renderPlanning();
   showToast('Template removed');
 }
 
@@ -4793,7 +5486,7 @@ function removeRecTemplate(i) {
 function exportSettings() {
   const data = {
     version: 3, exported: new Date().toISOString(),
-    customCats, recTemplates, planningNotes, homework, homeworkMeta,
+    customCats, recTemplates, quickPresets, hiddenQuickKeys, planningNotes, homework, homeworkMeta,
     theme: document.documentElement.getAttribute('data-theme')
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -4817,17 +5510,21 @@ function importSettings(file) {
       // as a string has no .map()).
       const cats  = Array.isArray(data.customCats) ? data.customCats.filter(c => c && typeof c.name === 'string') : null;
       const recs  = Array.isArray(data.recTemplates) ? data.recTemplates : null;
+      const qps   = Array.isArray(data.quickPresets) ? data.quickPresets : null;
+      const hqk   = Array.isArray(data.hiddenQuickKeys) ? data.hiddenQuickKeys : null;
       const notes = (data.planningNotes && typeof data.planningNotes === 'object' && !Array.isArray(data.planningNotes)) ? data.planningNotes : null;
       const meta  = (data.homeworkMeta && typeof data.homeworkMeta === 'object' && !Array.isArray(data.homeworkMeta)) ? data.homeworkMeta : null;
       const hwArr = Array.isArray(data.homework) ? data.homework : null;
-      if (!cats && !recs && !notes && !meta && !hwArr) { showToast('Unrecognised settings file'); return; }
+      if (!cats && !recs && !qps && !notes && !meta && !hwArr) { showToast('Unrecognised settings file'); return; }
 
       showConfirm(
-        'Categories, homework, planning notes and recurring templates will be replaced.',
+        'Categories, quick-log presets, homework, planning notes and recurring templates will be replaced.',
         () => {
-          if (cats)  customCats    = cats;
-          if (recs)  recTemplates  = recs;
-          if (notes) planningNotes = notes;
+          if (cats)  customCats      = cats;
+          if (recs)  recTemplates    = recs;
+          if (qps)   quickPresets    = qps;
+          if (hqk)   hiddenQuickKeys = hqk;
+          if (notes) planningNotes   = notes;
           if (meta)  { homeworkMeta = meta; writeStorage('money_homework_meta', JSON.stringify(homeworkMeta)); }
           if (hwArr) {
             homework = hwArr.map(item => normaliseHomeworkItem(item, meta || homeworkMeta)).filter(Boolean);
@@ -4846,6 +5543,7 @@ function importSettings(file) {
           buildCategorySelects();
           renderCustomCatsList();
           renderRecurringList();
+          renderQuickLogBar();
           renderHomework();
           if (document.getElementById('panel-planning').classList.contains('open')) renderPlanning();
           showToast('✓ Settings imported');

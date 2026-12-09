@@ -1,4 +1,13 @@
-/* ─── Money Record — Service Worker v43 ──────────────────────────────
+/* ─── Money Record — Service Worker v45 ──────────────────────────────
+   v45 changes — Transaction top Save, 1-tap Quick-Log chips & Planning agenda
+   ✅ Switched Add/Edit Transaction Save & Cancel buttons for mobile keyboard use.
+   ✅ Added 1-tap Quick-Log chips (auto-learned frequent expenses + pinned presets
+      with instant Undo).
+   ✅ Connected Homework due dates and Recurring bills directly into Planning.
+   v44 changes — keyboard-friendly Homework Save/Cancel switch
+   ✅ Switched the top Homework bar to "✓ Save Homework" when the form is open
+      (and moved Cancel below / in header) so saving never requires collapsing
+      the on-screen mobile keyboard.
    v43 changes — 100% local Homework storage
    ✅ Homework is now persisted directly in localStorage on the device so it
       loads synchronously with zero network latency and never needs a server
@@ -32,7 +41,7 @@
          SKIP_WAITING, stale v29–v38 changelog removed.
 ─────────────────────────────────────────────────────────────────── */
 
-const CACHE = 'money-app-v43';
+const CACHE = 'money-app-v45';
 const SCOPE = self.registration.scope;
 const asset = path => new URL(path, SCOPE).href;
 
